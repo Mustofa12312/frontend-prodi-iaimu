@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --color-ink: #14213a;
+  --color-muted: #55627a;
+  --color-line: #dde3ec;
+  --color-canvas: #f4f6f9;
+  --color-navy-950: #0e1f3f;
+  --color-navy-900: #152b54;
+  --color-navy-800: #1d3a70;
+  --color-navy-700: #234a8f;
+  --color-navy-100: #e3ebf8;
+  --color-navy-50: #f0f4fb;
+  --color-series-1: #2563c9;
+  --color-series-2: #0b9a72;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-canvas font-sans text-sm text-ink antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  button:not(:disabled), [role='button'], select, summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-series-1); outline-offset: 2px; }
+  dialog { margin: auto; }
+  dialog::backdrop { background: rgb(14 31 63 / 0.45); }
+}
+
+@layer components {
+  .input { @apply w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:border-series-1 focus:outline-none focus:ring-2 focus:ring-series-1/20 disabled:bg-canvas aria-[invalid=true]:border-red-600; }
+  .panel { @apply rounded-lg border border-line bg-white; }
+  .link { @apply font-medium text-navy-700 underline-offset-2 hover:underline; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
