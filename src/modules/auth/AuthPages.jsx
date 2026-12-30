@@ -13,12 +13,18 @@ function AuthShell({ title, description, children }) {
   return (
     <div className="grid min-h-dvh lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <aside className="hidden flex-col justify-between bg-navy-950 p-12 text-white lg:flex">
-        <p className="flex items-center gap-3 text-lg font-bold"><img src="/icon.svg" alt="" className="size-9 rounded-md ring-1 ring-white/20" />IUMS</p>
+        <div className="flex items-center gap-3">
+          <img src="/icon.svg" alt="" className="size-9 rounded-md ring-1 ring-white/20" />
+          <div>
+            <p className="text-lg leading-tight font-bold">IUMS</p>
+            <p className="text-xs text-white/70">IAIMU Pamekasan</p>
+          </div>
+        </div>
         <div>
           <p className="max-w-md text-3xl leading-tight font-bold tracking-tight text-balance">Satu pusat data untuk kinerja seluruh fakultas dan program studi.</p>
           <ol className="mt-10">{FLOW.map((s, i) => <li key={s} className="relative flex items-center gap-4 pb-4 text-white/80 last:pb-0">{i < FLOW.length - 1 && <span className="absolute top-4 left-[5px] h-full w-px bg-white/25" aria-hidden />}<span className="relative size-[11px] rounded-full bg-[#35c79b]" aria-hidden />{s}</li>)}</ol>
         </div>
-        <p className="text-white/60">Sistem Manajemen Perguruan Tinggi Terintegrasi</p>
+        <p className="text-white/60">Institut Agama Islam Miftahul Ulum Pamekasan</p>
       </aside>
       <main className="grid place-items-center bg-white px-5 py-10">
         <div className="w-full max-w-sm">
@@ -55,7 +61,7 @@ export function LoginPage() {
     } catch (error) { setFailure(errorMessage(error)) }
   }
   return (
-    <AuthShell title="Masuk ke IUMS" description="Gunakan akun yang diberikan oleh administrator institusi.">
+    <AuthShell title="Masuk ke IUMS" description="Institut Agama Islam Miftahul Ulum Pamekasan">
       <form onSubmit={handleSubmit(submit)} noValidate className="space-y-4">
         {failure && <Notice tone="error">{failure}</Notice>}
         <Input id="email" label="Email" type="email" autoComplete="username" error={errors.email} {...register('email')} />

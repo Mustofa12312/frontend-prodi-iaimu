@@ -32,11 +32,16 @@ export function AppLayout({ children }) {
 
 function Sidebar({ collapsed, onClose }) {
   const can = useCan()
+  const user = useSession((s) => s.user)
+  const campus = user?.institution?.short_name || user?.institution?.name || 'IAIMU Pamekasan'
   return (
     <>
       <div className="flex h-15 shrink-0 items-center gap-3 px-4.5">
         <img src="/icon.svg" alt="" className="size-8 rounded-md ring-1 ring-white/20" />
-        <span className={cx('text-lg font-bold tracking-tight', collapsed && 'lg:hidden')}>IUMS</span>
+        <div className={cx('min-w-0', collapsed && 'lg:hidden')}>
+          <span className="block text-base leading-tight font-bold tracking-tight">IUMS</span>
+          <span className="block truncate text-[11px] leading-tight text-white/65">{campus}</span>
+        </div>
         <button type="button" aria-label="Tutup menu" className="ml-auto lg:hidden" onClick={onClose}><X size={20} /></button>
       </div>
       <nav aria-label="Navigasi utama" className="min-h-0 flex-1 overflow-y-auto px-2.5 pb-4 [scrollbar-color:#35507f_transparent] [scrollbar-width:thin]">
