@@ -126,9 +126,8 @@ function LetterheadEditor({ initial }) {
     const resolvedTitle = form.uppercase_title ? rawTitle.toUpperCase() : rawTitle
     const roleSub = (form.role_subtitles[previewRole] ?? '').trim()
     const unit = form.show_unit_subhead && previewUnit.trim() && previewUnit.trim() !== 'Institusi' ? previewUnit.trim() : ''
-    let sub = ''
+    let sub = roleSub || unit
     if (roleSub && unit) sub = unit.toLowerCase().includes(roleSub.toLowerCase()) ? unit : `${roleSub} — ${unit}`
-    else sub = roleSub || unit
     if (form.uppercase_title && sub) sub = sub.toUpperCase()
     return {
       ...form,
