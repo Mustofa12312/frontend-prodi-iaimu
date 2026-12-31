@@ -50,39 +50,141 @@ function Content({ data, role }) {
   const keys = LAYOUT[role] ?? ['programs', 'progress', 'followUps']
   const top = keys.length > 6 ? keys.slice(0, 4) : keys
   const rest = keys.length > 6 ? keys.slice(4) : []
+
   return (
     <div className="space-y-5">
-      {system?.study_programs_without_head.length > 0 && <Notice>Belum ada Kaprodi untuk: {system.study_programs_without_head.join(', ')}. <Link className="link" to="/users">Atur pengguna</Link></Notice>}
-      <div className="[&>dl]:mb-0 space-y-3">
-        <StatStrip items={top.map((k) => stat[k](stats))} />
-        {rest.length > 0 && <StatStrip items={rest.map((k) => stat[k](stats))} />}
-        {system && <StatStrip items={[{ label: 'Pengguna aktif', value: `${system.active_users} / ${system.users}`, to: '/users' }, { label: 'Masuk 30 hari terakhir', value: number(system.active_last_30_days) }, { label: 'Login 7 hari terakhir', value: number(system.logins_7_days) }, { label: 'Aktivitas 7 hari terakhir', value: number(system.activities_7_days), to: '/audit-logs' }]} />}
-      </div>
+      {system?.study_programs_without_head.length > 0 && (
+        <Notice>Belum ada Kaprodi untuk: {system.study_programs_without_head.join(', ')}. <Link className="link" to="/users">Atur pengguna</Link></Notice>
+      )}
 
-      <div className="grid gap-5 xl:grid-cols-5">
+      <section aria-label="Ringkasan Metrik Utama" className="space-y-4">
+        <StatStrip className="mb-0" items={top.map((k) => stat[k](stats))} />
+        {rest.length > 0 && <StatStrip className="mb-0" items={rest.map((k) => stat[k](stats))} />}
+        {system && (
+          <StatStrip
+            className="mb-0"
+            items={[
+              { label: 'Pengguna aktif', value: `${system.active_users} / ${system.users}`, to: '/users' },
+              { label: 'Masuk 30 hari terakhir', value: number(system.active_last_30_days) },
+              { label: 'Login 7 hari terakhir', value: number(system.logins_7_days) },
+              { label: 'Aktivitas 7 hari terakhir', value: number(system.activities_7_days), to: '/audit-logs' },
+            ]}
+          />
+        )}
+      </section>
+
+      <section className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
         {units.rows.length > 0 && (
-          <Panel className="xl:col-span-3" title={units.level === 'faculty' ? 'Nilai kinerja fakultas' : 'Nilai kinerja program studi'} actions={<Link className="link" to="/performance">Bandingkan rinci</Link>}>
-            <RankBars max={100} rows={units.rows.slice(0, 10).map((u) => ({ id: u.id, label: u.name, value: u.score }))} onSelect={units.level === 'study_program' ? (r) => navigate(`/performance?unit=${r.id}`) : undefined} />
+          <Panel
+            className="lg:col-span-7"
+            title={units.level === 'faculty' ? 'Nilai kinerja fakultas' : 'Nilai kinerja program studi'}
+            actions={<Link className="link text-[13px]" to="/performance">Bandingkan rinci</Link>}
+          >
+            <RankBars
+              max={100}
+              rows={units.rows.slice(0, 10).map((u) => ({ id: u.id, label: u.name, value: u.score }))}
+              onSelect={units.level === 'study_program' ? (r) => navigate(`/performance?unit=${r.id}`) : undefined}
+            />
           </Panel>
         )}
-        {can('programs.view') && <Panel className="xl:col-span-2" title="Status program kerja"><StatusBar counts={data.program_statuses} /></Panel>}
-      </div>
+        {can('programs.view') && (
+          <Panel className={units.rows.length > 0 ? 'lg:col-span-5' : 'lg:col-span-12'} title="Status program kerja">
+            <StatusBar counts={data.program_statuses} />
+          </Panel>
+        )}
+      </section>
 
-      <div className="grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
-        {data.my_tasks.length > 0 && <Panel title="Tugas saya" flush actions={<Link className="link" to="/my-tasks">Semua</Link>}><Rows items={data.my_tasks} render={(t) => <Row key={t.id} to={`/programs/${t.program_id}`} title={t.title} sub={t.program?.name} right={date(t.due_date)} />} /></Panel>}
-        {can('programs.view') && <Panel title="Program terlambat" flush><Rows items={data.problem_programs} empty="Tidak ada program terlambat." render={(p) => <Row key={p.id} to={`/programs/${p.id}`} title={p.name} sub={`${unitName(p)} · berakhir ${date(p.end_date)}`} right={<Badge tone="red">{percent(p.progress)}</Badge>} />} /></Panel>}
-        {can('programs.view') && <Panel title="Deadline 30 hari ke depan" flush><Rows items={data.deadlines} empty="Tidak ada deadline terdekat." render={(p) => <Row key={p.id} to={`/programs/${p.id}`} title={p.name} sub={date(p.end_date)} right={<Progress value={p.progress} className="w-28" />} />} /></Panel>}
-        {can('events.view') && <Panel title="Agenda mendatang" flush actions={<Link className="link" to="/agenda">Kalender</Link>}><Rows items={data.events} empty="Belum ada agenda mendatang." render={(e) => <Row key={e.id} to="/agenda" title={e.title} sub={`${dateTime(e.starts_at)}${e.location ? ` · ${e.location}` : ''}`} />} /></Panel>}
-        <Panel title="Tindak lanjut" flush actions={<Link className="link" to="/follow-ups">Semua</Link>}><Rows items={data.follow_ups} empty="Tidak ada tindak lanjut terbuka." render={(f) => <Row key={f.id} to={`/follow-ups/${f.id}`} title={f.title} sub={`${f.pic?.name ?? 'Belum ada PIC'} · ${date(f.due_date)}`} right={<StatusBadge value={f.status} />} />} /></Panel>
-        {['rektor', 'wakil_rektor', 'dekan'].includes(role) && <Panel title="Program strategis" flush><Rows items={data.strategic_programs} empty="Belum ada program strategis." render={(p) => <Row key={p.id} to={`/programs/${p.id}`} title={p.name} sub={unitName(p)} right={<Progress value={p.progress} className="w-28" />} />} /></Panel>}
-        {can('programs.view') && <Panel title="Pembaruan progres per minggu">
-          {data.progress_trend.some((w) => w.updates) ? <ColumnChart height={190} x="label" data={data.progress_trend.map((w) => ({ ...w, label: date(w.week).slice(0, -5) }))} series={[{ key: 'updates', label: 'Pembaruan' }]} /> : <p className="text-muted">Belum ada pembaruan progres.</p>}
-        </Panel>}
-        {data.activities.length > 0 && <Panel title="Aktivitas terbaru" flush actions={<Link className="link" to="/audit-logs">Riwayat</Link>}><Rows items={data.activities} render={(a) => <li key={a.id} className="px-4 py-2.5"><p><strong className="font-semibold">{a.user_name}</strong> {ACTION[a.action] ?? a.action} {(SUBJECT[a.auditable_type] ?? '').toLowerCase()} {a.label}</p><p className="text-xs text-muted">{ago(a.created_at)}</p></li>} /></Panel>}
-      </div>
+      <section className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-3">
+        {data.my_tasks.length > 0 && (
+          <Panel title="Tugas saya" flush actions={<Link className="link text-[13px]" to="/my-tasks">Semua</Link>}>
+            <Rows items={data.my_tasks} render={(t) => <Row key={t.id} to={`/programs/${t.program_id}`} title={t.title} sub={t.program?.name} right={date(t.due_date)} />} />
+          </Panel>
+        )}
+        {can('programs.view') && (
+          <Panel title="Program terlambat" flush>
+            <Rows
+              items={data.problem_programs}
+              empty="Tidak ada program terlambat."
+              render={(p) => <Row key={p.id} to={`/programs/${p.id}`} title={p.name} sub={`${unitName(p)} · berakhir ${date(p.end_date)}`} right={<Badge tone="red">{percent(p.progress)}</Badge>} />}
+            />
+          </Panel>
+        )}
+        {can('programs.view') && (
+          <Panel title="Deadline 30 hari ke depan" flush>
+            <Rows
+              items={data.deadlines}
+              empty="Tidak ada deadline terdekat."
+              render={(p) => <Row key={p.id} to={`/programs/${p.id}`} title={p.name} sub={date(p.end_date)} right={<Progress value={p.progress} className="w-28" />} />}
+            />
+          </Panel>
+        )}
+        {can('events.view') && (
+          <Panel title="Agenda mendatang" flush actions={<Link className="link text-[13px]" to="/agenda">Kalender</Link>}>
+            <Rows
+              items={data.events}
+              empty="Belum ada agenda mendatang."
+              render={(e) => <Row key={e.id} to="/agenda" title={e.title} sub={`${dateTime(e.starts_at)}${e.location ? ` · ${e.location}` : ''}`} />}
+            />
+          </Panel>
+        )}
+        <Panel title="Tindak lanjut" flush actions={<Link className="link text-[13px]" to="/follow-ups">Semua</Link>}>
+          <Rows
+            items={data.follow_ups}
+            empty="Tidak ada tindak lanjut terbuka."
+            render={(f) => <Row key={f.id} to={`/follow-ups/${f.id}`} title={f.title} sub={`${f.pic?.name ?? 'Belum ada PIC'} · ${date(f.due_date)}`} right={<StatusBadge value={f.status} />} />}
+          />
+        </Panel>
+        {['rektor', 'wakil_rektor', 'dekan'].includes(role) && (
+          <Panel title="Program strategis" flush>
+            <Rows
+              items={data.strategic_programs}
+              empty="Belum ada program strategis."
+              render={(p) => <Row key={p.id} to={`/programs/${p.id}`} title={p.name} sub={unitName(p)} right={<Progress value={p.progress} className="w-28" />} />}
+            />
+          </Panel>
+        )}
+        {can('programs.view') && (
+          <Panel title="Pembaruan progres per minggu">
+            {data.progress_trend.some((w) => w.updates) ? (
+              <ColumnChart height={190} x="label" data={data.progress_trend.map((w) => ({ ...w, label: date(w.week).slice(0, -5) }))} series={[{ key: 'updates', label: 'Pembaruan' }]} />
+            ) : (
+              <p className="text-[13px] text-muted">Belum ada pembaruan progres.</p>
+            )}
+          </Panel>
+        )}
+        {data.activities.length > 0 && (
+          <Panel title="Aktivitas terbaru" flush actions={<Link className="link text-[13px]" to="/audit-logs">Riwayat</Link>}>
+            <ul className="divide-y divide-line px-6 pb-4">
+              {data.activities.map((a) => (
+                <li key={a.id} className="py-2.5 first:pt-0 last:pb-0">
+                  <p className="text-[13px] text-ink">
+                    <span className="font-semibold">{a.user_name}</span> {ACTION[a.action] ?? a.action} {(SUBJECT[a.auditable_type] ?? '').toLowerCase()} {a.label}
+                  </p>
+                  <p className="mt-0.5 text-xs text-muted tabular-nums">{ago(a.created_at)}</p>
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        )}
+      </section>
     </div>
   )
 }
 
-const Rows = ({ items, render, empty }) => (items.length ? <ul className="divide-y divide-line">{items.map(render)}</ul> : <Empty title={empty} />)
-const Row = ({ to, title, sub, right }) => <li><Link to={to} className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-navy-50"><span className="min-w-0"><span className="line-clamp-2 font-semibold">{title}</span><span className="text-xs text-muted">{sub}</span></span><span className="shrink-0 text-xs">{right}</span></Link></li>
+const Rows = ({ items, render, empty }) => (
+  items.length
+    ? <ul className="divide-y divide-line px-6 pb-4">{items.map(render)}</ul>
+    : <Empty compact title={empty} />
+)
+
+const Row = ({ to, title, sub, right }) => (
+  <li className="-mx-2">
+    <Link to={to} className="flex items-center justify-between gap-3 rounded-[10px] px-2 py-2.5 transition-colors hover:bg-surface-container">
+      <span className="min-w-0">
+        <span className="line-clamp-2 text-[13px] font-semibold text-ink">{title}</span>
+        <span className="text-xs text-muted">{sub}</span>
+      </span>
+      {right && <span className="shrink-0 text-xs">{right}</span>}
+    </Link>
+  </li>
+)
