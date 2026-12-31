@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Async, Button, PageHeader, Panel, StatusBadge, Tabs } from '@/components/ui'
+import { Async, Button, Facts, PageHeader, Panel, StatusBadge, Tabs } from '@/components/ui'
 import { Cell, useListState } from '@/components/tables/DataTable'
 import { CrudTable } from '@/components/tables/CrudTable'
 import { FormDialog } from '@/components/forms/FormDialog'
@@ -52,7 +52,9 @@ function General() {
   const [open, setOpen] = useState(false)
   return (
     <div className="grid max-w-5xl items-start gap-5 lg:grid-cols-2">
-      <Panel title="Identitas institusi" actions={<Button small onClick={() => setOpen(true)}>Ubah</Button>}><p className="text-base font-bold">{institution?.name}</p><p className="text-muted">{institution?.address ?? 'Alamat belum diisi. Nama dan alamat dipakai pada kop laporan.'}</p></Panel>
+      <Panel title="Identitas institusi" actions={<Button small disabled={!institution} onClick={() => setOpen(true)}>Ubah</Button>}>
+        <Facts columns="sm:grid-cols-2" items={[['Nama resmi', institution?.name], ['Nama singkat', institution?.short_name], ['Email', institution?.email], ['Telepon', institution?.phone], ['Situs web', institution?.website], ['Alamat', institution?.address ?? 'Belum diisi (dipakai pada kop laporan)']]} />
+      </Panel>
       <Async query={settings}>{({ data }) => <SettingsForm key={JSON.stringify(data)} data={data} />}</Async>
       {open && <FormDialog title="Identitas institusi" fields={INSTITUTION} values={institution} method="put" url={`/institutions/${institution.id}`} onClose={() => setOpen(false)} />}
     </div>

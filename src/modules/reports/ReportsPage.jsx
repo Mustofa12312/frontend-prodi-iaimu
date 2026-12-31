@@ -26,8 +26,8 @@ export default function ReportsPage() {
   const fields = useMemo(() => [
     { name: 'type', label: 'Jenis laporan', type: 'select', required: true, options: toOptions(REPORT_TYPE), default: DEFAULT_TYPE[role], span: 2 }, { name: 'title', label: 'Judul', hint: 'Kosongkan untuk judul standar.', span: 2 },
     { name: 'year', label: 'Tahun akademik', type: 'number', required: true, default: year }, { name: 'semester', label: 'Periode', type: 'select', required: true, default: semester || 'annual', options: [...SEMESTERS, { value: 'annual', label: 'Tahunan' }] },
-    { name: 'faculty_id', label: 'Fakultas', type: 'select', options: o.faculties, required: role !== 'rektor' && role === 'dekan', default: role === 'dekan' ? o.faculties[0]?.value : undefined, when: (v) => !['study_program', 'executive', 'field'].includes(v.type) },
-    { name: 'study_program_id', label: 'Program studi', type: 'select', options: o.studyPrograms, default: o.studyPrograms.length === 1 ? o.studyPrograms[0].value : undefined, when: (v) => !['faculty', 'executive', 'field'].includes(v.type) },
+    { name: 'faculty_id', label: 'Fakultas', type: 'select', options: o.faculties, required: (v) => v.type === 'faculty', default: role === 'dekan' ? o.faculties[0]?.value : undefined, when: (v) => !['executive', 'field'].includes(v.type) },
+    { name: 'study_program_id', label: 'Program studi', type: 'select', options: (v) => o.programsOf(v.faculty_id), required: (v) => v.type === 'study_program', default: o.studyPrograms.length === 1 ? o.studyPrograms[0].value : undefined, when: (v) => !['faculty', 'executive', 'field'].includes(v.type) },
     { name: 'field_id', label: 'Bidang', type: 'select', required: true, options: o.fields, when: (v) => v.type === 'field' },
   ], [o, role, year, semester])
   return (

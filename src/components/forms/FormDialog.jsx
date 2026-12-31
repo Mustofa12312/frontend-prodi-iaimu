@@ -56,10 +56,13 @@ export function FormDialog({ title, fields, values = {}, method = 'post', url, s
   const act = useAction()
   const [failure, setFailure] = useState(null)
   const list = fields.filter(Boolean)
-  const schema = useMemo(() => z.object(Object.fromEntries(fields.filter(Boolean).map((f) => [f.name, f.when ? z.any() : fieldSchema(f)]))).superRefine((data, ctx) => {
-    // Field bersyarat hanya divalidasi saat tampil.
-    for (const f of fields.filter((x) => x && x.when && x.when(data))) {
-      const result = fieldSchema(f).safeParse(data[f.name])
+  const isDynamic = (f) => Boolean(f.when || typeof f.required === 'function')
+  const schema = useMemo(() => z.object(Object.fromEntries(fields.filter(Boolean).map((f) => [f.name, isDynamic(f) ? z.any() : fieldSchema(f)]))).superRefine((data, ctx) => {
+    // Field bersyarat atau wajib dinamis divalidasi sesuai kondisi terbaru.
+    for (const f of fields.filter((x) => x && isDynamic(x))) {
+      if (f.when && !f.when(data)) continue
+      const req = typeof f.required === 'function' ? Boolean(f.required(data)) : Boolean(f.required)
+      const result = fieldSchema({ ...f, required: req }).safeParse(data[f.name])
       if (!result.success) result.error.issues.forEach((i) => ctx.addIssue({ code: 'custom', message: i.message, path: [f.name, ...i.path] }))
     }
   }), [fields])
@@ -115,9 +118,10 @@ export function Field({ field: f, form, error, name = f.name, compact, current }
   else if (f.type === 'person') control = <PersonSelect common={common} params={f.params} placeholder={f.placeholder} />
   else if (f.type === 'file') control = <input type="file" accept={f.accept} className="input file:mr-3 file:rounded-[8px] file:border-0 file:bg-primary-tint file:px-3 file:py-1 file:text-xs file:font-medium file:text-primary-text" {...common} />
   else control = <input type={{ date: 'date', datetime: 'datetime-local', number: 'number', money: 'number', password: 'password', email: 'email' }[f.type] ?? 'text'} step={NUMERIC.includes(f.type) ? 'any' : undefined} autoComplete={f.autoComplete ?? 'off'} className="input" placeholder={f.placeholder} {...common} />
+  const req = typeof f.required === 'function' ? Boolean(f.required(current ?? {})) : Boolean(f.required)
   return (
     <div className={cx('min-w-0', wide(f) && !compact && 'sm:col-span-2')}>
-      <label htmlFor={id} className="mb-1 block text-[13px] font-medium text-ink">{f.label}{f.required && <span className="text-error" aria-hidden> *</span>}</label>
+      <label htmlFor={id} className="mb-1 block text-[13px] font-medium text-ink">{f.label}{req && <span className="text-error" aria-hidden> *</span>}</label>
       {control}
       {f.hint && !error && <p className="mt-1 text-xs text-muted">{f.hint}</p>}
       {error?.message && <p id={`${id}-e`} className="mt-1 text-xs font-medium text-error">{error.message}</p>}
