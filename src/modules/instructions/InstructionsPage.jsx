@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
-import { Plus } from 'lucide-react'
+import { FileDown, Plus } from 'lucide-react'
 import { Async, Button, Notice, PageHeader, Panel, PriorityBadge, StatusBadge, Tabs } from '@/components/ui'
 import { Discussion } from '@/components/Discussion'
 import { Cell, DataTable, FilterBar, useListState } from '@/components/tables/DataTable'
@@ -56,7 +56,7 @@ export function InstructionDetailPage() {
     <Async query={query}>{({ data: i, abilities: a }) => (
       <>
         <PageHeader back={{ to: '/instructions', label: 'Instruksi' }} title={i.title} description={<span className="flex flex-wrap items-center gap-2"><StatusBadge value={i.status} /><PriorityBadge value={i.priority} />{i.number} · {i.issuer?.name} · tenggat {date(i.due_date)}</span>}
-          actions={<>{a.forward && <Button onClick={() => setDialog('forward')}>Disposisi</Button>}{a.respond && <Button onClick={() => setDialog('respond')}>Beri respons</Button>}{a.complete && <Button variant="primary" onClick={() => setDialog('complete')}>Laporkan hasil</Button>}</>} />
+          actions={<><Button icon={FileDown} onClick={() => download(`/instructions/${id}/export`, {}, `instruksi-${id}.pdf`)}>PDF</Button>{a.forward && <Button onClick={() => setDialog('forward')}>Disposisi</Button>}{a.respond && <Button onClick={() => setDialog('respond')}>Beri respons</Button>}{a.complete && <Button variant="primary" onClick={() => setDialog('complete')}>Laporkan hasil</Button>}</>} />
         <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <div className="space-y-5">
             <Panel title="Isi instruksi"><p className="whitespace-pre-wrap">{i.body}</p>{i.document && <Button small className="mt-3" onClick={() => download(`/documents/${i.document.id}/download`)}>Unduh lampiran</Button>}</Panel>

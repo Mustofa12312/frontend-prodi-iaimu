@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { FileDown, RefreshCw, Trash2 } from 'lucide-react'
 import { Async, Button, Notice, PageHeader, Panel, StatusBadge, Tabs } from '@/components/ui'
+import { Letterhead } from '@/components/Letterhead'
 import { ApprovalTimeline } from '@/components/ApprovalTimeline'
 import { Discussion } from '@/components/Discussion'
 import { useAction, useDownload, useGet } from '@/hooks/useApi'
@@ -44,6 +45,7 @@ function Detail({ report: r, abilities, approvals }) {
       {tab === 'discussion' && <Panel><Discussion type="report" id={r.id} /></Panel>}
       {tab === 'preview' && <article className="panel mx-auto max-w-5xl px-5 py-7 md:px-10">
         {dirty && <div className="mb-4"><Notice>Narasi belum disimpan.</Notice></div>}
+        <Letterhead role={{ executive: 'rektor', field: 'wakil_rektor', faculty: 'dekan', study_program: 'kaprodi' }[r.type]} unit={s.unit} />
         <h2 className="text-xl font-bold">{title}</h2><p className="text-muted">{s.unit} · {semesterName(r.semester)} {r.year} · disusun {r.creator?.name}, data per {dateTime(r.generated_at)}</p>
         {['introduction', 'executive_summary'].map(part)}
         <h3 className="mt-6 mb-1.5 text-base font-semibold text-primary-text">Ringkasan data</h3>
