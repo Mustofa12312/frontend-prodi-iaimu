@@ -86,13 +86,13 @@ export function Progress({ value, tone = 'bg-primary', className, label = 'Progr
 
 export function PageHeader({ title, description, actions, back }) {
   return (
-    <header className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+    <header className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 md:mb-6">
       <div className="min-w-0 max-w-3xl">
         {back && <Link to={back.to} className="link mb-1.5 inline-block text-xs">← {back.label}</Link>}
-        <h1 className="text-[26px] leading-tight font-bold tracking-[-0.02em] text-ink md:text-[32px] md:leading-[38px]">{title}</h1>
-        {description && <div className="mt-1 text-sm text-muted">{description}</div>}
+        <h1 className="text-2xl leading-tight font-bold tracking-[-0.02em] text-ink md:text-[32px] md:leading-[38px]">{title}</h1>
+        {description && <div className="mt-1 text-[13px] text-muted sm:text-sm">{description}</div>}
       </div>
-      {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
+      {actions && <div className="flex flex-wrap gap-2 max-sm:w-full">{actions}</div>}
     </header>
   )
 }
@@ -101,12 +101,12 @@ export function Panel({ title, actions, children, className, flush }) {
   return (
     <section className={cx('panel flex min-w-0 flex-col', className)}>
       {title && (
-        <div className="flex flex-wrap items-center justify-between gap-4 px-6 pt-6 pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-4 pb-2.5 sm:gap-4 sm:px-6 sm:pt-6 sm:pb-3">
           <h2 className="text-[15px] leading-5 font-semibold tracking-[-0.015em] text-ink">{title}</h2>
           {actions}
         </div>
       )}
-      <div className={flush ? 'flex-1' : 'flex-1 px-6 pt-1 pb-6'}>{children}</div>
+      <div className={flush ? 'flex-1' : 'flex-1 px-4 pt-1 pb-4 sm:px-6 sm:pt-1 sm:pb-6'}>{children}</div>
     </section>
   )
 }
@@ -159,16 +159,16 @@ export function Modal({ open, onClose, title, children, footer, size = 'max-w-xl
       aria-labelledby={titleId}
       onCancel={(e) => { e.preventDefault(); if (!locked) onClose() }}
       onMouseDown={(e) => { if (side && e.target === ref.current) onClose() }}
-      className={cx('bg-white p-0 text-ink shadow-2xl ring-1 ring-black/[0.06]', side ? 'mr-0 h-dvh max-h-none w-full max-w-2xl rounded-l-2xl' : cx('max-h-[92dvh] w-[calc(100vw-1.5rem)] rounded-2xl', size))}
+      className={cx('bg-white p-0 text-ink shadow-2xl ring-1 ring-black/[0.06]', side ? 'mr-0 h-dvh max-h-none w-full max-w-2xl sm:rounded-l-2xl' : cx('max-h-[92dvh] w-[calc(100vw-1rem)] rounded-2xl sm:w-[calc(100vw-1.5rem)]', size))}
     >
       {open && (
         <div className={cx('flex flex-col', side ? 'h-full' : 'max-h-[92dvh]')}>
-          <div className="flex items-center justify-between gap-4 border-b border-line px-6 py-4">
-            <h2 id={titleId} className="text-[17px] font-semibold tracking-[-0.02em] text-ink">{title}</h2>
+          <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4">
+            <h2 id={titleId} className="min-w-0 text-base font-semibold tracking-[-0.02em] text-ink sm:text-[17px]">{title}</h2>
             <IconButton icon={X} label="Tutup" onClick={onClose} />
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">{children}</div>
-          {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-line bg-surface-low px-6 py-3.5">{footer}</div>}
+          <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">{children}</div>
+          {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-line bg-surface-low px-4 py-3 sm:px-6 sm:py-3.5">{footer}</div>}
         </div>
       )}
     </dialog>
@@ -177,7 +177,7 @@ export function Modal({ open, onClose, title, children, footer, size = 'max-w-xl
 
 export function Tabs({ tabs, value, onChange }) {
   return (
-    <div role="tablist" className="mb-5 inline-flex max-w-full gap-1 overflow-x-auto rounded-[12px] bg-surface-high/70 p-1 [scrollbar-width:none]">
+    <div role="tablist" className="mb-5 flex w-full gap-1 overflow-x-auto rounded-[12px] bg-surface-high/70 p-1 [scrollbar-width:none] sm:inline-flex sm:w-auto sm:max-w-full">
       {tabs.filter(Boolean).map((t) => (
         <button
           key={t.value}
@@ -217,24 +217,31 @@ export function Facts({ items, columns = 'sm:grid-cols-2' }) {
 
 const GRID_COLS = {
   1: 'grid-cols-1',
-  2: 'grid-cols-1 sm:grid-cols-2',
-  3: 'grid-cols-1 sm:grid-cols-3',
-  4: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
-  5: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-5',
-  6: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+  2: 'grid-cols-2',
+  3: 'grid-cols-2 sm:grid-cols-3',
+  4: 'grid-cols-2 lg:grid-cols-4',
+  5: 'grid-cols-2 lg:grid-cols-5',
+  6: 'grid-cols-2 lg:grid-cols-3',
 }
 
 /** Bento Grid kartu metrik utama. */
 export function StatStrip({ items, className }) {
   const list = items.filter(Boolean)
-  const cols = GRID_COLS[list.length] ?? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+  const cols = GRID_COLS[list.length] ?? 'grid-cols-2 lg:grid-cols-4'
+  const spanLastOdd = list.length === 5 || list.length === 3
   return (
-    <dl className={cx('mb-5 grid items-stretch gap-4', cols, className)}>
-      {list.map((s) => (
-        <div key={s.label} className="panel flex h-full flex-col justify-between gap-3 p-5 md:p-6">
+    <dl className={cx('mb-5 grid items-stretch gap-3 sm:gap-4', cols, className)}>
+      {list.map((s, idx) => (
+        <div
+          key={s.label}
+          className={cx(
+            'panel flex h-full flex-col justify-between gap-2 p-4 sm:gap-3 sm:p-5 md:p-6',
+            spanLastOdd && idx === list.length - 1 && 'max-sm:col-span-2',
+          )}
+        >
           <dt className="text-xs font-medium text-muted">{s.label}</dt>
           <div>
-            <dd className={cx('text-[28px] leading-[34px] font-semibold tracking-[-0.02em] tabular-nums md:text-[30px] md:leading-[36px]', s.alert ? 'text-error' : 'text-ink')}>
+            <dd className={cx('text-2xl leading-tight font-semibold tracking-[-0.02em] tabular-nums md:text-[30px] md:leading-[36px]', s.alert ? 'text-error' : 'text-ink')}>
               {s.to ? <Link to={s.to} className="transition-colors hover:text-primary-text">{s.value}</Link> : s.value}
             </dd>
             {s.hint && <dd className="mt-1 text-xs text-muted">{s.hint}</dd>}

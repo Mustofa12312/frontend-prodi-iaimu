@@ -38,7 +38,7 @@ export function AppLayout({ children }) {
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar />
-        <main id="konten" className="mx-auto w-full max-w-[1440px] flex-1 px-4 pt-2 pb-8 md:px-8">
+        <main id="konten" className="mx-auto w-full max-w-[1440px] flex-1 overflow-x-clip px-3.5 pt-2 pb-8 sm:px-5 md:px-8">
           {children}
         </main>
       </div>
@@ -97,29 +97,29 @@ function Sidebar({ collapsed, onToggle, onClose }) {
               )
             }
             const isOpen = Boolean(openGroups[group.label])
-            if (collapsed) {
-              return (
-                <div key={group.label} className="hidden flex-col gap-1 border-t border-line/70 pt-2 lg:flex">
-                  {items.map((item) => <NavItem key={item.to} item={item} collapsed />)}
-                </div>
-              )
-            }
             return (
               <div key={group.label} className="w-full">
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => toggleGroup(group.label)}
-                  className="flex w-full items-center justify-between rounded-[10px] px-3 py-1.5 text-muted transition-colors duration-150 hover:text-ink"
-                >
-                  <span className="text-xs font-semibold tracking-wider uppercase">{group.label}</span>
-                  <ChevronRight size={14} className={cx('transition-transform duration-200', isOpen && 'rotate-90')} aria-hidden />
-                </button>
-                {isOpen && (
-                  <div className="mt-0.5 flex flex-col gap-0.5">
-                    {items.map((item) => <NavItem key={item.to} item={item} collapsed={false} />)}
+                {collapsed && (
+                  <div className="hidden flex-col gap-1 border-t border-line/70 pt-2 lg:flex">
+                    {items.map((item) => <NavItem key={item.to} item={item} collapsed />)}
                   </div>
                 )}
+                <div className={cx(collapsed && 'lg:hidden')}>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => toggleGroup(group.label)}
+                    className="flex w-full items-center justify-between rounded-[10px] px-3 py-1.5 text-muted transition-colors duration-150 hover:text-ink"
+                  >
+                    <span className="text-xs font-semibold tracking-wider uppercase">{group.label}</span>
+                    <ChevronRight size={14} className={cx('transition-transform duration-200', isOpen && 'rotate-90')} aria-hidden />
+                  </button>
+                  {isOpen && (
+                    <div className="mt-0.5 flex flex-col gap-0.5">
+                      {items.map((item) => <NavItem key={item.to} item={item} collapsed={false} />)}
+                    </div>
+                  )}
+                </div>
               </div>
             )
           })}
@@ -188,8 +188,8 @@ function Topbar() {
   const { pathname } = useLocation()
   const current = FLAT.find((n) => n.to !== '/' && pathname.startsWith(n.to))
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 bg-canvas/85 px-4 backdrop-blur-md md:px-8">
-      <div className="flex min-w-0 items-center gap-2.5">
+    <header className="sticky top-0 z-20 flex h-15 items-center justify-between gap-2 bg-canvas/85 px-3.5 backdrop-blur-md sm:h-16 sm:gap-4 sm:px-5 md:px-8">
+      <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
         <button
           type="button"
           aria-label="Buka menu"
@@ -198,18 +198,18 @@ function Topbar() {
         >
           <Menu size={18} />
         </button>
-        <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2 text-[13px] font-medium text-muted">
-          <Link to="/" className="transition-colors hover:text-ink">Dashboard</Link>
+        <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-[13px] font-medium text-muted sm:gap-2">
+          <Link to="/" className={cx('truncate transition-colors hover:text-ink', current && 'max-sm:hidden')}>Dashboard</Link>
           {current && (
             <>
-              <span aria-hidden className="text-outline">/</span>
+              <span aria-hidden className="text-outline max-sm:hidden">/</span>
               <span className="truncate text-ink">{current.label}</span>
             </>
           )}
         </nav>
       </div>
 
-      <div className="flex items-center gap-2.5">
+      <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
         <GlobalSearch />
         <PeriodPicker />
         <Notifications />
@@ -286,8 +286,8 @@ function GlobalSearch() {
         <span className="pointer-events-none absolute right-3 text-[11px] font-medium text-muted">⌘K</span>
       </div>
 
-      {open && (term.length > 0 || window.innerWidth < 640) && (
-        <div className="fixed inset-x-3 top-17 z-30 rounded-2xl bg-white p-2 apple-card-shadow ring-1 ring-black/[0.06] sm:absolute sm:inset-x-auto sm:top-11 sm:right-0 sm:w-96">
+      {open && (
+        <div className={cx('fixed inset-x-3 top-16 z-30 rounded-2xl bg-white p-2 apple-card-shadow ring-1 ring-black/[0.06] sm:absolute sm:inset-x-auto sm:top-11 sm:right-0 sm:w-96', !term.length && 'sm:hidden')}>
           <div className="mb-1.5 sm:hidden">
             <input
               autoFocus
@@ -353,9 +353,9 @@ function PeriodPicker() {
         aria-expanded={open}
         aria-label="Pilih periode"
         onClick={() => setOpen(!open)}
-        className="inline-flex h-9 items-center gap-2 rounded-full bg-white px-3.5 text-[13px] font-medium text-ink shadow-xs ring-1 ring-line transition-colors duration-150 hover:bg-surface-container"
+        className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-2.5 text-xs font-medium text-ink shadow-xs ring-1 ring-line transition-colors duration-150 hover:bg-surface-container sm:gap-2 sm:px-3.5 sm:text-[13px]"
       >
-        <span className="max-w-28 truncate">{currentLabel}</span>
+        <span className="max-w-22 truncate sm:max-w-28">{currentLabel}</span>
         <ChevronDown size={14} className="text-muted" aria-hidden />
       </button>
       {open && (
@@ -474,7 +474,7 @@ function Profile() {
         aria-expanded={open}
         aria-label="Menu profil"
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-2.5 rounded-full bg-white py-1 pr-3 pl-1.5 text-left shadow-xs ring-1 ring-line transition-colors duration-150 hover:bg-surface-container"
+        className="flex items-center gap-2.5 rounded-full bg-white p-1 text-left shadow-xs ring-1 ring-line transition-colors duration-150 hover:bg-surface-container xl:py-1 xl:pr-3 xl:pl-1.5"
       >
         <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-xs font-medium text-white">{initials}</span>
         <span className="hidden max-w-44 xl:block">
@@ -483,7 +483,7 @@ function Profile() {
         </span>
       </button>
       {open && (
-        <div className="absolute top-12 right-0 z-30 w-64 rounded-2xl bg-white p-1.5 apple-card-shadow ring-1 ring-black/[0.06]">
+        <div className="absolute top-12 right-0 z-30 w-64 max-w-[calc(100vw-1.5rem)] rounded-2xl bg-white p-1.5 apple-card-shadow ring-1 ring-black/[0.06]">
           <div className="border-b border-line px-3 pt-2 pb-2.5">
             <p className="font-semibold text-ink">{user.name}</p>
             <p className="mt-0.5 text-xs text-muted">{user.roles.map(roleName).join(', ')}<br />{unit}</p>

@@ -21,15 +21,15 @@ export function Letterhead({ data: provided, role, unit, className }) {
           <img src={logo} alt="Logo institusi" className="max-h-14 max-w-32 object-contain" />
         </div>
       )}
-      <div className={cx('flex items-center gap-4', !logo && 'justify-center')}>
+      <div className={cx('flex items-center gap-3 sm:gap-4', !logo && 'justify-center')}>
         {logo && !centerLogo && (
-          <img src={logo} alt="Logo institusi" className="h-14 w-14 shrink-0 object-contain" />
+          <img src={logo} alt="Logo institusi" className="h-11 w-11 shrink-0 object-contain sm:h-14 sm:w-14" />
         )}
         <div className="min-w-0 flex-1 text-center">
           {lh.parent_organization && (
-            <p className="text-[11px] font-medium tracking-wider text-muted">{lh.parent_organization}</p>
+            <p className="text-[10px] font-medium tracking-wider text-muted sm:text-[11px]">{lh.parent_organization}</p>
           )}
-          <p className="text-base leading-snug font-bold tracking-tight md:text-lg" style={{ color: accent }}>
+          <p className="text-sm leading-snug font-bold tracking-tight sm:text-base md:text-lg" style={{ color: accent }}>
             {lh.resolved_title}
           </p>
           {lh.resolved_subhead && (

@@ -272,7 +272,7 @@ function LetterheadEditor({ initial }) {
               <input className="input" value={previewUnit} onChange={(e) => setPreviewUnit(e.target.value)} placeholder="Kosong = tingkat institusi" />
             </label>
           </div>
-          <div className="rounded-[12px] border border-line bg-white p-6 shadow-xs">
+          <div className="rounded-[12px] border border-line bg-white p-4 shadow-xs sm:p-6">
             <Letterhead data={previewData} />
             <div className="space-y-2 text-xs text-muted">
               <p className="font-semibold text-ink">CONTOH DOKUMEN RESMI</p>
@@ -299,8 +299,8 @@ function SettingsForm({ data }) {
   const save = (e) => { e.preventDefault(); act('put', '/settings', { performance_weights, reminder_days, report_introduction, report_closing }, { success: 'Pengaturan disimpan.' }) }
   return (
     <form onSubmit={save} className="lg:row-span-2"><Panel title="Penilaian, pengingat, dan laporan" actions={<Button type="submit" small variant="primary" disabled={total !== 100}>Simpan</Button>}>
-      <fieldset><legend className="mb-2 font-semibold">Bobot penilaian kinerja (%)</legend>{Object.entries(data.weight_labels).map(([k, label]) => <label key={k} className="flex items-center justify-between gap-4 py-1">{label}<input type="number" min="0" max="100" className="input w-24 text-right" value={performance_weights[k]} onChange={(e) => setForm({ ...form, performance_weights: { ...performance_weights, [k]: Number(e.target.value) } })} /></label>)}<p className={cx('mt-1 text-right font-semibold', total !== 100 && 'text-red-700')}>Total {total}%{total !== 100 && ', harus 100%'}</p></fieldset>
-      <label className="mt-4 flex items-center justify-between gap-4 font-semibold">Pengingat deadline (hari sebelumnya)<input type="number" min="1" max="60" className="input w-24 text-right" value={reminder_days} onChange={(e) => setForm({ ...form, reminder_days: Number(e.target.value) })} /></label>
+      <fieldset><legend className="mb-2 font-semibold">Bobot penilaian kinerja (%)</legend>{Object.entries(data.weight_labels).map(([k, label]) => <label key={k} className="flex items-center justify-between gap-4 py-1"><span className="min-w-0">{label}</span><input type="number" min="0" max="100" className="input w-20 shrink-0 text-right sm:w-24" value={performance_weights[k]} onChange={(e) => setForm({ ...form, performance_weights: { ...performance_weights, [k]: Number(e.target.value) } })} /></label>)}<p className={cx('mt-1 text-right font-semibold', total !== 100 && 'text-red-700')}>Total {total}%{total !== 100 && ', harus 100%'}</p></fieldset>
+      <label className="mt-4 flex items-center justify-between gap-4 font-semibold"><span className="min-w-0">Pengingat deadline (hari sebelumnya)</span><input type="number" min="1" max="60" className="input w-20 shrink-0 text-right sm:w-24" value={reminder_days} onChange={(e) => setForm({ ...form, reminder_days: Number(e.target.value) })} /></label>
       {[['report_introduction', 'Template pengantar laporan'], ['report_closing', 'Template penutup laporan']].map(([k, label]) => <label key={k} className="mt-4 block"><span className="mb-1 block font-semibold">{label}</span><textarea rows={3} className="input" value={form[k] ?? ''} onChange={(e) => setForm({ ...form, [k]: e.target.value })} /></label>)}
     </Panel></form>
   )

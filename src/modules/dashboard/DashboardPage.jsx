@@ -154,7 +154,7 @@ function Content({ data, role }) {
         )}
         {data.activities.length > 0 && (
           <Panel title="Aktivitas terbaru" flush actions={<Link className="link text-[13px]" to="/audit-logs">Riwayat</Link>}>
-            <ul className="divide-y divide-line px-6 pb-4">
+            <ul className="divide-y divide-line px-4 pb-3 sm:px-6 sm:pb-4">
               {data.activities.map((a) => (
                 <li key={a.id} className="py-2.5 first:pt-0 last:pb-0">
                   <p className="text-[13px] text-ink">
@@ -173,7 +173,7 @@ function Content({ data, role }) {
 
 const Rows = ({ items, render, empty }) => (
   items.length
-    ? <ul className="divide-y divide-line px-6 pb-4">{items.map(render)}</ul>
+    ? <ul className="divide-y divide-line px-4 pb-3 sm:px-6 sm:pb-4">{items.map(render)}</ul>
     : <Empty compact title={empty} />
 )
 

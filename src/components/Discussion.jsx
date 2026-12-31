@@ -57,7 +57,7 @@ export function Discussion({ type, id }) {
         <form onSubmit={send} className="mt-4 space-y-2 border-t border-line pt-4">
           <textarea aria-label="Komentar" rows={2} className="input" placeholder="Tulis komentar…" value={body} onChange={(e) => setBody(e.target.value)} />
           <div className="flex flex-wrap items-center gap-2">
-            <select aria-label="Sebut pengguna" className="input w-auto max-w-52 py-1.5" value="" onChange={(e) => setMentions([...new Set([...mentions, Number(e.target.value)])])}><option value="">@ Sebut…</option>{people.filter((p) => p.id !== me).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
+            <select aria-label="Sebut pengguna" className="input w-full py-1.5 sm:w-auto sm:max-w-52" value="" onChange={(e) => setMentions([...new Set([...mentions, Number(e.target.value)])])}><option value="">@ Sebut…</option>{people.filter((p) => p.id !== me).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
             {mentions.map((m) => <button key={m} type="button" title="Hapus sebutan" className="rounded-full bg-primary-tint px-2.5 py-1 text-xs font-medium text-primary-text" onClick={() => setMentions(mentions.filter((x) => x !== m))}>@{people.find((p) => p.id === m)?.name} ×</button>)}
             {can('documents.upload') && <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] px-2.5 py-1.5 text-muted hover:bg-surface-container"><Paperclip size={15} />{file?.name ?? 'Lampirkan'}<input ref={fileRef} type="file" className="sr-only" onChange={(e) => setFile(e.target.files[0] ?? null)} /></label>}
             <Button type="submit" small variant="primary" className="ml-auto" busy={busy} disabled={!body.trim()}>Kirim</Button>

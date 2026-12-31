@@ -53,7 +53,7 @@ function Targets({ state, set, canTarget }) {
         { key: 'type', label: 'Jenis', render: (t) => INDICATOR_TYPE[t.indicator.type] },
         { key: 'target', label: 'Target', align: 'right', render: (t) => `${number(t.target_value)} ${t.indicator.unit}` },
         { key: 'actual', label: 'Realisasi', align: 'right', render: (t) => (t.latest_validated ? `${number(t.latest_validated.value)} ${t.indicator.unit}` : 'Belum tervalidasi') },
-        { key: 'achievement', label: 'Capaian', render: (t) => <Progress value={t.achievement} label="Capaian" className="w-36" /> },
+        { key: 'achievement', label: 'Capaian', render: (t) => <Progress value={t.achievement} label="Capaian" className="w-28 sm:w-36" /> },
       ]} />}</Async>
       {dialog === 'create' && <FormDialog title="Tetapkan target indikator" fields={fields} url="/performance/indicator-targets" onClose={() => setDialog(null)} />}
       {typeof dialog === 'number' && <TargetDrawer id={dialog} fields={fields} onClose={() => setDialog(null)} />}

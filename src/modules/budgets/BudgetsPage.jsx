@@ -31,7 +31,7 @@ export default function BudgetsPage() {
           { key: 'proposed', label: 'Diajukan', align: 'right', render: (b) => rupiah(b.proposed_amount) },
           { key: 'approved', label: 'Disetujui', align: 'right', render: (b) => rupiah(b.approved_amount) },
           { key: 'realized', label: 'Realisasi', align: 'right', render: (b) => rupiah(Number(b.realized) || 0) },
-          { key: 'absorption', label: 'Serapan', render: (b) => <Progress value={absorption(b)} label="Serapan" className="w-32" /> },
+          { key: 'absorption', label: 'Serapan', render: (b) => <Progress value={absorption(b)} label="Serapan" className="w-24 sm:w-32" /> },
           { key: 'status', label: 'Status', render: (b) => <StatusBadge value={b.status} /> },
         ]} />
       </>}</Async>

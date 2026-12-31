@@ -40,9 +40,9 @@ export function FilterBar({ state, set, filters = [], searchable = true, childre
         </label>
       )}
       {filters.filter((f) => f && (f.type === 'date' || f.options?.length > 0)).map((f) => (f.type === 'date'
-        ? <label key={f.name} className="flex items-center gap-2 text-[13px] text-muted">{f.label}<input type="date" className="input w-auto" value={state[f.name] ?? ''} onChange={(e) => set({ [f.name]: e.target.value })} /></label>
+        ? <label key={f.name} className="flex w-full items-center justify-between gap-2 text-[13px] text-muted sm:w-auto">{f.label}<input type="date" className="input w-auto flex-1 sm:flex-none" value={state[f.name] ?? ''} onChange={(e) => set({ [f.name]: e.target.value })} /></label>
         : (
-          <select key={f.name} aria-label={f.label} className="input w-auto max-w-56" value={state[f.name] ?? ''} onChange={(e) => set({ [f.name]: e.target.value })}>
+          <select key={f.name} aria-label={f.label} className="input min-w-[9rem] flex-1 sm:w-auto sm:max-w-56 sm:flex-none" value={state[f.name] ?? ''} onChange={(e) => set({ [f.name]: e.target.value })}>
             <option value="">{f.label}</option>
             {f.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
           </select>
@@ -84,10 +84,10 @@ export function DataTable({ columns, rows, meta, state, set, onRow, empty, rowKe
                 onClick={onRow && ((e) => { if (!e.target.closest('a,button,input,select')) onRow(row) })}
               >
                 {cols.map((c, i) => (
-                  <td key={c.key} className={cx('align-middle md:px-5 md:py-3.5 max-md:flex max-md:justify-between max-md:gap-4 max-md:py-1', c.align === 'right' && 'text-right tabular-nums')}>
+                  <td key={c.key} className={cx('align-middle md:px-5 md:py-3.5 max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:py-1', i === 0 && 'max-md:mb-1 max-md:border-b max-md:border-line/60 max-md:pb-2', !c.label && 'max-md:justify-end max-md:pt-2', c.align === 'right' && 'text-right tabular-nums')}>
                     <span className={cx('shrink-0 text-xs text-muted md:hidden', (i === 0 || !c.label) && 'hidden')}>{c.label}</span>
-                    <div className={cx('min-w-0 max-md:max-w-full', i === 0 && 'max-md:w-full')}>
-                      {i === 0 && onRow ? <button type="button" className="text-left" onClick={() => onRow(row)}>{c.render ? c.render(row) : row[c.key]}</button> : c.render ? c.render(row) : row[c.key] ?? '–'}
+                    <div className={cx('min-w-0 max-md:max-w-full', i === 0 && 'max-md:w-full', i > 0 && c.label && 'max-md:text-right')}>
+                      {i === 0 && onRow ? <button type="button" className="w-full text-left" onClick={() => onRow(row)}>{c.render ? c.render(row) : row[c.key]}</button> : c.render ? c.render(row) : row[c.key] ?? '–'}
                     </div>
                   </td>
                 ))}

@@ -59,7 +59,7 @@ export default function ProgramsPage() {
               { key: 'pics', label: 'PIC', render: (r) => r.pics.map((p) => p.name).join(', ') || '–' },
               { key: 'end_date', label: 'Deadline', sort: 'end_date', render: (r) => <span className="whitespace-nowrap">{date(r.end_date)}</span> },
               { key: 'budget', label: 'Anggaran', align: 'right', render: (r) => rupiahShort(r.budget?.approved_amount ?? r.budget?.proposed_amount) },
-              { key: 'progress', label: 'Progres', sort: 'progress', render: (r) => <Progress value={r.progress} className="w-36" /> },
+              { key: 'progress', label: 'Progres', sort: 'progress', render: (r) => <Progress value={r.progress} className="w-28 sm:w-36" /> },
               { key: 'status', label: 'Status', sort: 'status', render: (r) => <StatusBadge value={r.status} /> },
             ]} />}
             {View && meta.total > data.length && <p className="mt-3 text-muted">Menampilkan {data.length} dari {meta.total} program. Gunakan filter untuk mempersempit.</p>}
@@ -134,15 +134,17 @@ function MonthGrid({ rows }) {
   const on = (d) => rows.filter((r) => r.end_date === dayKey(d))
   return (
     <div className="panel p-4">
-      <div className="mb-3 flex items-center gap-1"><IconButton icon={ChevronLeft} label="Bulan sebelumnya" onClick={() => setMonth(subMonths(month, 1))} /><h2 className="min-w-40 text-center font-semibold">{format(month, 'MMMM yyyy', { locale })}</h2><IconButton icon={ChevronRight} label="Bulan berikutnya" onClick={() => setMonth(addMonths(month, 1))} /><span className="ml-2 text-xs text-muted">Tanggal deadline program</span></div>
-      <div className="grid grid-cols-7 gap-px overflow-hidden rounded-[12px] bg-line ring-1 ring-line">
-        {['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map((d) => <div key={d} className="bg-surface-low py-2 text-center text-xs font-medium text-muted">{d}</div>)}
-        {days.map((d) => { const list = on(d); return (
-          <div key={d.toISOString()} className={cx('min-h-20 min-w-0 bg-white p-1.5', !isSameMonth(d, month) && 'bg-surface-low text-outline')}>
-            <span className={cx('inline-block text-xs font-medium', dayKey(d) === dayKey(new Date()) && 'rounded-full bg-primary px-1.5 py-0.5 font-semibold text-white')}>{format(d, 'd')}</span>
-            {list.slice(0, 2).map((p) => <Link key={p.id} to={`/programs/${p.id}`} title={p.name} className="mt-1 block truncate rounded-[6px] bg-primary-tint px-1.5 py-0.5 text-xs font-medium text-primary-text hover:bg-primary hover:text-white">{p.name}</Link>)}
-            {list.length > 2 && <button type="button" className="link mt-1 text-xs" onClick={() => setDay(d)}>+{list.length - 2} lagi</button>}
-          </div>) })}
+      <div className="mb-3 flex flex-wrap items-center gap-1"><IconButton icon={ChevronLeft} label="Bulan sebelumnya" onClick={() => setMonth(subMonths(month, 1))} /><h2 className="min-w-36 text-center font-semibold sm:min-w-40">{format(month, 'MMMM yyyy', { locale })}</h2><IconButton icon={ChevronRight} label="Bulan berikutnya" onClick={() => setMonth(addMonths(month, 1))} /><span className="text-xs text-muted sm:ml-2">Tanggal deadline program</span></div>
+      <div className="overflow-x-auto">
+        <div className="grid min-w-[600px] grid-cols-7 gap-px overflow-hidden rounded-[12px] bg-line ring-1 ring-line">
+          {['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map((d) => <div key={d} className="bg-surface-low py-2 text-center text-xs font-medium text-muted">{d}</div>)}
+          {days.map((d) => { const list = on(d); return (
+            <div key={d.toISOString()} className={cx('min-h-20 min-w-0 bg-white p-1.5', !isSameMonth(d, month) && 'bg-surface-low text-outline')}>
+              <span className={cx('inline-block text-xs font-medium', dayKey(d) === dayKey(new Date()) && 'rounded-full bg-primary px-1.5 py-0.5 font-semibold text-white')}>{format(d, 'd')}</span>
+              {list.slice(0, 2).map((p) => <Link key={p.id} to={`/programs/${p.id}`} title={p.name} className="mt-1 block truncate rounded-[6px] bg-primary-tint px-1.5 py-0.5 text-xs font-medium text-primary-text hover:bg-primary hover:text-white">{p.name}</Link>)}
+              {list.length > 2 && <button type="button" className="link mt-1 text-xs" onClick={() => setDay(d)}>+{list.length - 2} lagi</button>}
+            </div>) })}
+        </div>
       </div>
       <Modal open={Boolean(day)} title={day ? format(day, 'd MMMM yyyy', { locale }) : ''} onClose={() => setDay(null)}><div className="space-y-2">{day && on(day).map((p) => <Card key={p.id} p={p} />)}</div></Modal>
     </div>
