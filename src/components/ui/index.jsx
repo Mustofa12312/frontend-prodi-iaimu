@@ -20,7 +20,7 @@ export function Button({ variant = 'secondary', icon: Icon, busy, small, classNa
     BUTTON[variant],
     className,
   )
-  const content = <>{busy ? <LoaderCircle size={15} className="animate-spin" /> : Icon && <Icon size={15} strokeWidth={1.7} aria-hidden />}{children}</>
+  const content = <>{busy ? <LoaderCircle size={15} className="animate-spin" /> : Icon && <Icon size={15} strokeWidth={1.5} aria-hidden />}{children}</>
   return to ? <Link to={to} className={classes} {...props}>{content}</Link>
     : <button type="button" className={classes} disabled={busy || props.disabled} {...props}>{content}</button>
 }
@@ -34,7 +34,7 @@ export function IconButton({ icon: Icon, label, className, ...props }) {
       className={cx('grid size-8.5 shrink-0 place-items-center rounded-[10px] text-muted transition-colors duration-150 hover:bg-surface-container hover:text-ink', className)}
       {...props}
     >
-      <Icon size={17} strokeWidth={1.6} />
+      <Icon size={17} strokeWidth={1.5} />
     </button>
   )
 }
@@ -101,12 +101,12 @@ export function Panel({ title, actions, children, className, flush }) {
   return (
     <section className={cx('panel flex min-w-0 flex-col', className)}>
       {title && (
-        <div className={cx('flex flex-wrap items-center justify-between gap-4 px-6 pt-5 pb-3', !flush && 'border-b border-line/60 pb-3.5')}>
+        <div className="flex flex-wrap items-center justify-between gap-4 px-6 pt-6 pb-3">
           <h2 className="text-[15px] leading-5 font-semibold tracking-[-0.015em] text-ink">{title}</h2>
           {actions}
         </div>
       )}
-      <div className={flush ? 'flex-1' : 'flex-1 p-6'}>{children}</div>
+      <div className={flush ? 'flex-1' : 'flex-1 px-6 pt-1 pb-6'}>{children}</div>
     </section>
   )
 }

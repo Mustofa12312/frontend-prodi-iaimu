@@ -5,8 +5,8 @@
   --color-apple-blue: #007AFF;
   --color-primary: #0062CC;
   --color-primary-hover: #0055B3;
-  --color-primary-tint: #E6F2FF;
-  --color-primary-text: #006ADD;
+  --color-primary-tint: rgb(0 122 255 / 0.1);
+  --color-primary-text: #007AFF;
   --color-success: #198229;
   --color-warning: #A06306;
   --color-error: #D43128;
@@ -17,7 +17,7 @@
   --color-surface-high: #E5E5EA;
 
   --color-ink: #1D1D1F;
-  --color-muted: #707075;
+  --color-muted: #86868B;
   --color-outline: #86868B;
   --color-line: #E5E5EA;
 
@@ -53,6 +53,9 @@
   details summary::-webkit-details-marker {
     display: none;
   }
+  svg.lucide {
+    stroke-width: 1.5;
+  }
 }
 
 @layer components {
@@ -79,7 +82,7 @@
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.035), 0 1px 2px rgba(0, 0, 0, 0.02);
   }
   .link {
-    @apply font-medium text-primary-text underline-offset-2 hover:underline;
+    @apply font-medium text-apple-blue underline-offset-2 hover:underline;
   }
 }
 

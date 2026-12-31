@@ -2,7 +2,7 @@ import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Too
 import { STATUS } from '@/constants/labels'
 import { cx, number } from '@/utils/format'
 
-const AXIS = { tick: { fill: '#707075', fontSize: 11 }, tickLine: false, axisLine: { stroke: '#E5E5EA' } }
+const AXIS = { tick: { fill: '#86868B', fontSize: 11 }, tickLine: false, axisLine: { stroke: '#E5E5EA' } }
 const COLORS = ['#007AFF', '#198229']
 
 function Tip({ active, payload, label, format = number }) {

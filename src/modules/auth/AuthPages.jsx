@@ -14,8 +14,8 @@ function AuthShell({ title, description, children }) {
     <div className="grid min-h-dvh bg-canvas lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <aside className="apple-sidebar-glass hidden flex-col justify-between p-12 lg:flex">
         <div className="flex items-center gap-3">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-primary-tint text-primary-text">
-            <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-apple-blue/10 text-apple-blue">
+            <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M3 10.5 12 3l9 7.5" />
               <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
               <path d="M9.5 21v-6a2.5 2.5 0 0 1 5 0v6" />

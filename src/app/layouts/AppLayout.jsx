@@ -69,8 +69,8 @@ function Sidebar({ collapsed, onToggle, onClose }) {
     <>
       <div className="flex min-h-0 flex-1 flex-col gap-5">
         <div className={cx('flex items-center gap-3 px-2.5 py-1', collapsed && 'lg:justify-center lg:px-0')}>
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-primary-tint text-primary-text">
-            <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-apple-blue/10 text-apple-blue">
+            <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M3 10.5 12 3l9 7.5" />
               <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
               <path d="M9.5 21v-6a2.5 2.5 0 0 1 5 0v6" />
@@ -112,7 +112,7 @@ function Sidebar({ collapsed, onToggle, onClose }) {
                   onClick={() => toggleGroup(group.label)}
                   className="flex w-full items-center justify-between rounded-[10px] px-3 py-1.5 text-muted transition-colors duration-150 hover:text-ink"
                 >
-                  <span className="text-[11px] font-semibold tracking-wider uppercase">{group.label}</span>
+                  <span className="text-xs font-semibold tracking-wider uppercase">{group.label}</span>
                   <ChevronRight size={14} className={cx('transition-transform duration-200', isOpen && 'rotate-90')} aria-hidden />
                 </button>
                 {isOpen && (
@@ -151,14 +151,14 @@ function NavItem({ item, collapsed }) {
       className={({ isActive }) =>
         cx(
           'flex items-center gap-2.5 rounded-[10px] px-3 py-1.5 text-[13px] font-medium transition-colors duration-150',
-          isActive ? 'bg-primary-tint text-primary-text' : 'text-ink hover:bg-surface-container',
+          isActive ? 'bg-apple-blue/10 text-apple-blue' : 'text-ink hover:bg-surface-container',
           collapsed && 'lg:justify-center lg:px-0 lg:py-2',
         )
       }
     >
       {({ isActive }) => (
         <>
-          <Icon size={17} strokeWidth={1.6} className={cx('shrink-0', isActive ? 'text-primary-text' : 'text-muted')} aria-hidden />
+          <Icon size={17} strokeWidth={1.5} className={cx('shrink-0', isActive ? 'text-apple-blue' : 'text-muted')} aria-hidden />
           <span className={cx('truncate', collapsed && 'lg:sr-only')}>{label}</span>
         </>
       )}
@@ -268,11 +268,11 @@ function GlobalSearch() {
         onClick={() => { setOpen(!open); setTimeout(() => inputRef.current?.focus(), 20) }}
         className="inline-flex size-9 items-center justify-center rounded-full bg-white text-muted shadow-xs ring-1 ring-line transition-colors hover:bg-surface-container hover:text-ink sm:hidden"
       >
-        <Search size={16} strokeWidth={1.6} />
+        <Search size={16} strokeWidth={1.5} />
       </button>
 
       <div className="relative hidden w-64 items-center sm:flex">
-        <Search size={15} strokeWidth={1.6} className="pointer-events-none absolute left-3.5 text-muted" aria-hidden />
+        <Search size={15} strokeWidth={1.5} className="pointer-events-none absolute left-3.5 text-muted" aria-hidden />
         <input
           ref={inputRef}
           type="search"
@@ -420,7 +420,7 @@ function Notifications() {
         onClick={() => setOpen(!open)}
         className="inline-flex size-9 items-center justify-center rounded-full bg-white text-muted shadow-xs ring-1 ring-line transition-colors duration-150 hover:bg-surface-container hover:text-ink"
       >
-        <Bell size={16} strokeWidth={1.6} />
+        <Bell size={16} strokeWidth={1.5} />
       </button>
       {data?.unread > 0 && (
         <span aria-hidden className="pointer-events-none absolute -top-0.5 -right-0.5 min-w-4.5 rounded-full bg-error px-1 text-center text-[10px] leading-4.5 font-bold text-white">

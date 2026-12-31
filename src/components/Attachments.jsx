@@ -17,7 +17,7 @@ export function Attachments({ documents = [], type, id, canUpload = true }) {
   return (
     <div>
       <ul className="divide-y divide-line">
-        {documents.map((d) => <li key={d.id} className="flex items-center gap-3 py-2.5"><FileText size={18} strokeWidth={1.6} className="shrink-0 text-primary-text" /><div className="min-w-0 flex-1"><p className="truncate font-semibold">{d.title}</p><p className="text-xs text-muted">v{d.current_version} · {fileSize(d.latest_version?.size)} · {ago(d.created_at)}</p></div><IconButton icon={Download} label={`Unduh ${d.title}`} onClick={() => download(`/documents/${d.id}/download`)} /></li>)}
+        {documents.map((d) => <li key={d.id} className="flex items-center gap-3 py-2.5"><FileText size={18} strokeWidth={1.5} className="shrink-0 text-apple-blue" /><div className="min-w-0 flex-1"><p className="truncate font-semibold">{d.title}</p><p className="text-xs text-muted">v{d.current_version} · {fileSize(d.latest_version?.size)} · {ago(d.created_at)}</p></div><IconButton icon={Download} label={`Unduh ${d.title}`} onClick={() => download(`/documents/${d.id}/download`)} /></li>)}
         {!documents.length && <li className="py-2 text-muted">Belum ada dokumen.</li>}
       </ul>
       {canUpload && can('documents.upload') && <Button small icon={Upload} className="mt-3" onClick={() => setOpen(true)}>Unggah dokumen</Button>}
