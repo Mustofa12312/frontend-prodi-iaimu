@@ -105,7 +105,7 @@ export function Field({ field: f, form, error, name = f.name, compact, current }
   const options = typeof f.options === 'function' ? f.options(current ?? {}) : f.options
   const common = { id, 'aria-invalid': Boolean(error), 'aria-describedby': error ? `${id}-e` : undefined, disabled: f.disabled, ...form.register(name) }
   if (f.type === 'checkbox') {
-    return <label className={cx('flex items-center gap-2.5 self-end py-2 font-medium', f.span === 2 && 'sm:col-span-2')}><input type="checkbox" className="size-4 accent-navy-800" {...form.register(name)} />{f.label}</label>
+    return <label className={cx('flex items-center gap-2.5 self-end py-2 font-medium text-ink', f.span === 2 && 'sm:col-span-2')}><input type="checkbox" className="size-4 accent-apple-blue" {...form.register(name)} />{f.label}</label>
   }
   if (f.type === 'rows') return <Rows field={f} form={form} error={error} current={current} />
   if (f.type === 'people' || f.type === 'checks') return <MultiPick field={f} form={form} error={error} options={options} />
@@ -113,14 +113,14 @@ export function Field({ field: f, form, error, name = f.name, compact, current }
   if (f.type === 'textarea' || f.type === 'lines') control = <textarea rows={f.rows ?? 3} className="input" placeholder={f.placeholder} {...common} />
   else if (f.type === 'select') control = <select className="input" {...common}><option value="">{f.placeholder ?? 'Pilih…'}</option>{options?.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select>
   else if (f.type === 'person') control = <PersonSelect common={common} params={f.params} placeholder={f.placeholder} />
-  else if (f.type === 'file') control = <input type="file" accept={f.accept} className="input file:mr-3 file:rounded file:border-0 file:bg-navy-100 file:px-2.5 file:py-1 file:text-xs file:font-semibold file:text-navy-800" {...common} />
+  else if (f.type === 'file') control = <input type="file" accept={f.accept} className="input file:mr-3 file:rounded-[8px] file:border-0 file:bg-primary-tint file:px-3 file:py-1 file:text-xs file:font-medium file:text-primary-text" {...common} />
   else control = <input type={{ date: 'date', datetime: 'datetime-local', number: 'number', money: 'number', password: 'password', email: 'email' }[f.type] ?? 'text'} step={NUMERIC.includes(f.type) ? 'any' : undefined} autoComplete={f.autoComplete ?? 'off'} className="input" placeholder={f.placeholder} {...common} />
   return (
     <div className={cx('min-w-0', wide(f) && !compact && 'sm:col-span-2')}>
-      <label htmlFor={id} className="mb-1 block font-semibold">{f.label}{f.required && <span className="text-red-700" aria-hidden> *</span>}</label>
+      <label htmlFor={id} className="mb-1 block text-[13px] font-medium text-ink">{f.label}{f.required && <span className="text-error" aria-hidden> *</span>}</label>
       {control}
       {f.hint && !error && <p className="mt-1 text-xs text-muted">{f.hint}</p>}
-      {error?.message && <p id={`${id}-e`} className="mt-1 text-xs font-medium text-red-700">{error.message}</p>}
+      {error?.message && <p id={`${id}-e`} className="mt-1 text-xs font-medium text-error">{error.message}</p>}
     </div>
   )
 }
@@ -142,15 +142,15 @@ function MultiPick({ field: f, form, error, options }) {
   const shown = items.filter((i) => `${i.label} ${i.hint ?? ''}`.toLowerCase().includes(search.toLowerCase()))
   return (
     <fieldset className="min-w-0 sm:col-span-2">
-      <legend className="mb-1 font-semibold">{f.label}{f.required && <span className="text-red-700" aria-hidden> *</span>} <span className="font-normal text-muted">({value.length} dipilih)</span></legend>
-      <div className={cx('rounded-md border', error ? 'border-red-600' : 'border-line')}>
-        {items.length > 8 && <input type="search" aria-label={`Cari ${f.label}`} placeholder="Cari…" className="w-full rounded-t-md border-b border-line px-3 py-2" value={search} onChange={(e) => setSearch(e.target.value)} />}
+      <legend className="mb-1 text-[13px] font-medium text-ink">{f.label}{f.required && <span className="text-error" aria-hidden> *</span>} <span className="font-normal text-muted">({value.length} dipilih)</span></legend>
+      <div className={cx('overflow-hidden rounded-[10px] border bg-white', error ? 'border-error' : 'border-line')}>
+        {items.length > 8 && <input type="search" aria-label={`Cari ${f.label}`} placeholder="Cari…" className="w-full border-b border-line px-3 py-2 text-[13px] focus:outline-none" value={search} onChange={(e) => setSearch(e.target.value)} />}
         <div className="max-h-44 overflow-y-auto py-1">
-          {shown.map((i) => <label key={i.value} className="flex cursor-pointer items-center gap-2.5 px-3 py-1.5 hover:bg-navy-50"><input type="checkbox" className="size-4 shrink-0 accent-navy-800" checked={value.includes(i.value)} onChange={() => toggle(i.value)} /><span className="min-w-0">{i.label}{i.hint && <span className="text-muted"> — {i.hint}</span>}</span></label>)}
-          {!shown.length && <p className="px-3 py-2 text-muted">Tidak ada pilihan.</p>}
+          {shown.map((i) => <label key={i.value} className="flex cursor-pointer items-center gap-2.5 px-3 py-1.5 hover:bg-primary-tint/50"><input type="checkbox" className="size-4 shrink-0 accent-apple-blue" checked={value.includes(i.value)} onChange={() => toggle(i.value)} /><span className="min-w-0 text-[13px]">{i.label}{i.hint && <span className="text-muted"> — {i.hint}</span>}</span></label>)}
+          {!shown.length && <p className="px-3 py-2 text-[13px] text-muted">Tidak ada pilihan.</p>}
         </div>
       </div>
-      {error?.message && <p className="mt-1 text-xs font-medium text-red-700">{error.message}</p>}
+      {error?.message && <p className="mt-1 text-xs font-medium text-error">{error.message}</p>}
     </fieldset>
   )
 }
@@ -160,10 +160,10 @@ function Rows({ field: f, form, error, current }) {
   const blank = () => Object.fromEntries(f.fields.map((x) => [x.name, initial(x, undefined)]))
   return (
     <fieldset className="min-w-0 sm:col-span-2">
-      <legend className="mb-1.5 font-semibold">{f.label}{f.required && <span className="text-red-700" aria-hidden> *</span>}</legend>
+      <legend className="mb-1.5 text-[13px] font-medium text-ink">{f.label}{f.required && <span className="text-error" aria-hidden> *</span>}</legend>
       <div className="space-y-2">
         {rows.map((row, i) => (
-          <div key={row.id} className="flex items-start gap-2 rounded-md bg-canvas p-3">
+          <div key={row.id} className="flex items-start gap-2 rounded-[12px] bg-surface-container p-3">
             <div className={cx('grid min-w-0 flex-1 gap-3', f.grid ?? 'sm:grid-cols-2')}>
               {f.fields.map((x) => <Field key={x.name} compact field={x} name={`${f.name}.${i}.${x.name}`} form={form} error={error?.[i]?.[x.name]} current={current?.[f.name]?.[i]} />)}
             </div>
@@ -172,7 +172,7 @@ function Rows({ field: f, form, error, current }) {
         ))}
       </div>
       <Button small variant="ghost" icon={Plus} className="mt-1.5" onClick={() => append(blank())}>Tambah {f.label.toLowerCase()}</Button>
-      {(error?.message || error?.root?.message) && <p className="text-xs font-medium text-red-700">{error.message ?? error.root.message}</p>}
+      {(error?.message || error?.root?.message) && <p className="text-xs font-medium text-error">{error.message ?? error.root.message}</p>}
     </fieldset>
   )
 }

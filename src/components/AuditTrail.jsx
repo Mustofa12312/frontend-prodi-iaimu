@@ -9,7 +9,7 @@ export function Changes({ log }) {
   if (!keys.length) return null
   return (
     <details className="mt-1"><summary className="link w-fit text-xs">Lihat perubahan</summary>
-      <dl className="mt-1.5 space-y-1 rounded bg-canvas p-2.5 text-xs">{keys.map((k) => <div key={k} className="grid gap-x-3 sm:grid-cols-[10rem_minmax(0,1fr)]"><dt className="text-muted">{k}</dt><dd className="break-words">{log.old_values && k in log.old_values && <><span className="text-muted line-through">{show(log.old_values[k])}</span> → </>}{log.new_values && k in log.new_values ? show(log.new_values[k]) : '(dihapus)'}</dd></div>)}</dl>
+      <dl className="mt-1.5 space-y-1 rounded-[10px] bg-surface-container p-3 text-xs">{keys.map((k) => <div key={k} className="grid gap-x-3 sm:grid-cols-[10rem_minmax(0,1fr)]"><dt className="text-muted">{k}</dt><dd className="break-words">{log.old_values && k in log.old_values && <><span className="text-muted line-through">{show(log.old_values[k])}</span> → </>}{log.new_values && k in log.new_values ? show(log.new_values[k]) : '(dihapus)'}</dd></div>)}</dl>
     </details>
   )
 }

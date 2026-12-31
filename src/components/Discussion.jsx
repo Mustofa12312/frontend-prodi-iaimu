@@ -41,7 +41,7 @@ export function Discussion({ type, id }) {
         <ul className="space-y-4">
           {data.map((c) => (
             <li key={c.id} className="flex gap-3">
-              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-navy-100 text-xs font-bold text-navy-800">{c.user?.name[0]}</span>
+              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary-tint text-xs font-semibold text-primary-text">{c.user?.name[0]}</span>
               <div className="min-w-0 flex-1">
                 <p><strong className="font-semibold">{c.user?.name}</strong> <span className="text-xs text-muted">{ago(c.created_at)}</span></p>
                 <p className="whitespace-pre-wrap break-words">{c.body}</p>
@@ -58,8 +58,8 @@ export function Discussion({ type, id }) {
           <textarea aria-label="Komentar" rows={2} className="input" placeholder="Tulis komentar…" value={body} onChange={(e) => setBody(e.target.value)} />
           <div className="flex flex-wrap items-center gap-2">
             <select aria-label="Sebut pengguna" className="input w-auto max-w-52 py-1.5" value="" onChange={(e) => setMentions([...new Set([...mentions, Number(e.target.value)])])}><option value="">@ Sebut…</option>{people.filter((p) => p.id !== me).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
-            {mentions.map((m) => <button key={m} type="button" title="Hapus sebutan" className="rounded bg-navy-100 px-2 py-1 text-xs font-semibold text-navy-800" onClick={() => setMentions(mentions.filter((x) => x !== m))}>@{people.find((p) => p.id === m)?.name} ×</button>)}
-            {can('documents.upload') && <label className="inline-flex cursor-pointer items-center gap-1.5 rounded px-2 py-1.5 text-muted hover:bg-navy-50"><Paperclip size={15} />{file?.name ?? 'Lampirkan'}<input ref={fileRef} type="file" className="sr-only" onChange={(e) => setFile(e.target.files[0] ?? null)} /></label>}
+            {mentions.map((m) => <button key={m} type="button" title="Hapus sebutan" className="rounded-full bg-primary-tint px-2.5 py-1 text-xs font-medium text-primary-text" onClick={() => setMentions(mentions.filter((x) => x !== m))}>@{people.find((p) => p.id === m)?.name} ×</button>)}
+            {can('documents.upload') && <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] px-2.5 py-1.5 text-muted hover:bg-surface-container"><Paperclip size={15} />{file?.name ?? 'Lampirkan'}<input ref={fileRef} type="file" className="sr-only" onChange={(e) => setFile(e.target.files[0] ?? null)} /></label>}
             <Button type="submit" small variant="primary" className="ml-auto" busy={busy} disabled={!body.trim()}>Kirim</Button>
           </div>
         </form>
