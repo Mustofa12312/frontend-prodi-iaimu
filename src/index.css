@@ -1,38 +1,91 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/plus-jakarta-sans';
 
 @theme {
-  --font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
-  --color-ink: #14213a;
-  --color-muted: #55627a;
-  --color-line: #dde3ec;
-  --color-canvas: #f4f6f9;
-  --color-navy-950: #0e1f3f;
-  --color-navy-900: #152b54;
-  --color-navy-800: #1d3a70;
-  --color-navy-700: #234a8f;
-  --color-navy-100: #e3ebf8;
-  --color-navy-50: #f0f4fb;
-  --color-series-1: #2563c9;
-  --color-series-2: #0b9a72;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  --color-apple-blue: #007AFF;
+  --color-primary: #0062CC;
+  --color-primary-hover: #0055B3;
+  --color-primary-tint: #E6F2FF;
+  --color-primary-text: #006ADD;
+  --color-success: #198229;
+  --color-warning: #A06306;
+  --color-error: #D43128;
+
+  --color-canvas: #F5F5F7;
+  --color-surface-low: #FAFAFC;
+  --color-surface-container: #F2F2F7;
+  --color-surface-high: #E5E5EA;
+
+  --color-ink: #1D1D1F;
+  --color-muted: #707075;
+  --color-outline: #86868B;
+  --color-line: #E5E5EA;
+
+  --color-series-1: #007AFF;
+  --color-series-2: #198229;
 }
 
 @layer base {
-  html { -webkit-text-size-adjust: 100%; }
-  body { @apply bg-canvas font-sans text-sm text-ink antialiased; }
-  h1, h2, h3 { text-wrap: balance; }
-  button:not(:disabled), [role='button'], select, summary { cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--color-series-1); outline-offset: 2px; }
-  dialog { margin: auto; }
-  dialog::backdrop { background: rgb(14 31 63 / 0.45); }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas font-sans text-sm text-ink antialiased;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled), [role='button'], select, summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-apple-blue);
+    outline-offset: 2px;
+  }
+  dialog {
+    margin: auto;
+  }
+  dialog::backdrop {
+    background: rgb(29 29 31 / 0.28);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  details summary::-webkit-details-marker {
+    display: none;
+  }
 }
 
 @layer components {
-  .input { @apply w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:border-series-1 focus:outline-none focus:ring-2 focus:ring-series-1/20 disabled:bg-canvas aria-[invalid=true]:border-red-600; }
-  .panel { @apply rounded-lg border border-line bg-white; }
-  .link { @apply font-medium text-navy-700 underline-offset-2 hover:underline; }
+  .apple-card-shadow {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.035), 0 1px 2px rgba(0, 0, 0, 0.02);
+  }
+  .apple-card-hover {
+    transition: box-shadow 150ms cubic-bezier(0.25, 0.1, 0.25, 1), transform 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  .apple-card-hover:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.03);
+  }
+  .apple-sidebar-glass {
+    background-color: rgba(245, 245, 247, 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-right: 1px solid rgba(0, 0, 0, 0.06);
+  }
+  .input {
+    @apply w-full rounded-[10px] border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-outline focus:border-apple-blue focus:outline-none focus:ring-3 focus:ring-apple-blue/15 disabled:bg-surface-container aria-[invalid=true]:border-error;
+  }
+  .panel {
+    @apply rounded-2xl bg-white ring-1 ring-black/[0.03];
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.035), 0 1px 2px rgba(0, 0, 0, 0.02);
+  }
+  .link {
+    @apply font-medium text-primary-text underline-offset-2 hover:underline;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
