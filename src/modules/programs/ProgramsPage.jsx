@@ -44,8 +44,8 @@ export default function ProgramsPage() {
         can('programs.manage') && { name: 'is_template', label: 'Program aktif', options: [{ value: '1', label: 'Template' }] },
         { name: 'date_from', label: 'Dari', type: 'date' }, { name: 'date_to', label: 'Sampai', type: 'date' },
       ]}>
-        <div role="group" aria-label="Tampilan" className="ml-auto flex rounded-md border border-line bg-white p-0.5">
-          {VIEWS.map(([key, label, Icon]) => <button key={key} type="button" aria-label={label} title={label} aria-pressed={view === key} onClick={() => set({ view: key === 'table' ? '' : key })} className={cx('grid h-8 w-9 place-items-center rounded', view === key ? 'bg-navy-800 text-white' : 'text-muted hover:text-ink')}><Icon size={16} /></button>)}
+        <div role="group" aria-label="Tampilan" className="ml-auto flex rounded-[10px] bg-surface-high/70 p-0.5">
+          {VIEWS.map(([key, label, Icon]) => <button key={key} type="button" aria-label={label} title={label} aria-pressed={view === key} onClick={() => set({ view: key === 'table' ? '' : key })} className={cx('grid h-8 w-9 place-items-center rounded-[8px] transition-colors', view === key ? 'bg-white text-ink shadow-xs' : 'text-muted hover:text-ink')}><Icon size={16} /></button>)}
         </div>
       </FilterBar>
       <Async query={query}>{({ data, meta }) => {
@@ -77,7 +77,7 @@ const IMPORT_FIELDS = [{ name: 'file', label: 'Berkas Excel (.xlsx)', type: 'fil
 
 function Card({ p, compact }) {
   return (
-    <Link to={`/programs/${p.id}`} className="panel block p-3.5 hover:border-navy-700">
+    <Link to={`/programs/${p.id}`} className="panel apple-card-hover block p-4">
       <p className="font-semibold">{p.name}</p>
       <p className="mt-0.5 mb-3 text-xs text-muted">{unitName(p)} · {date(p.end_date)}</p>
       <Progress value={p.progress} />
@@ -98,7 +98,7 @@ function Kanban({ rows }) {
   )
 }
 
-const BAR = { completed: 'bg-emerald-600', late: 'bg-red-600', in_progress: 'bg-blue-600', approved: 'bg-violet-600', pending: 'bg-amber-500', revision: 'bg-amber-500' }
+const BAR = { completed: 'bg-[#198229]', late: 'bg-error', in_progress: 'bg-apple-blue', approved: 'bg-violet-600', pending: 'bg-amber-500', revision: 'bg-amber-500' }
 function Timeline({ rows }) {
   const sorted = [...rows].sort((a, b) => a.start_date.localeCompare(b.start_date))
   const from = startOfMonth(parseISO(sorted[0].start_date))
@@ -111,13 +111,13 @@ function Timeline({ rows }) {
   return (
     <div className="panel overflow-x-auto">
       <div className="min-w-[860px]">
-        <div className="flex border-b border-line bg-canvas text-xs text-muted"><div className="w-64 shrink-0 px-4 py-2 font-semibold">Program</div><div className="relative h-8 flex-1">{months.map((m) => <span key={m.toISOString()} className="absolute top-2 border-l border-line pl-1.5" style={{ left: `${at(m)}%` }}>{format(m, 'MMM yy', { locale })}</span>)}</div></div>
+        <div className="flex border-b border-line bg-surface-low text-xs text-muted"><div className="w-64 shrink-0 px-4 py-2.5 font-semibold">Program</div><div className="relative h-9 flex-1">{months.map((m) => <span key={m.toISOString()} className="absolute top-2.5 border-l border-line pl-1.5" style={{ left: `${at(m)}%` }}>{format(m, 'MMM yy', { locale })}</span>)}</div></div>
         {sorted.map((p) => (
           <div key={p.id} className="flex border-b border-line last:border-0">
-            <Link to={`/programs/${p.id}`} className="w-64 shrink-0 truncate px-4 py-2.5 font-medium hover:underline" title={p.name}>{p.name}</Link>
+            <Link to={`/programs/${p.id}`} className="w-64 shrink-0 truncate px-4 py-2.5 font-medium text-ink hover:text-primary-text hover:underline" title={p.name}>{p.name}</Link>
             <div className="relative flex-1">
-              {now >= 0 && now <= 100 && <span className="absolute inset-y-0 w-px bg-red-400" style={{ left: `${now}%` }} aria-hidden />}
-              <div title={`${date(p.start_date)} – ${date(p.end_date)}, progres ${p.progress}%`} className="absolute top-3 h-4 overflow-hidden rounded bg-slate-200" style={{ left: `${at(parseISO(p.start_date))}%`, width: `${((differenceInCalendarDays(parseISO(p.end_date), parseISO(p.start_date)) + 1) / total) * 100}%` }}><div className={cx('h-full', BAR[p.status] ?? 'bg-slate-400')} style={{ width: `${p.progress}%` }} /></div>
+              {now >= 0 && now <= 100 && <span className="absolute inset-y-0 w-px bg-error/70" style={{ left: `${now}%` }} aria-hidden />}
+              <div title={`${date(p.start_date)} – ${date(p.end_date)}, progres ${p.progress}%`} className="absolute top-3 h-3.5 overflow-hidden rounded-full bg-surface-container" style={{ left: `${at(parseISO(p.start_date))}%`, width: `${((differenceInCalendarDays(parseISO(p.end_date), parseISO(p.start_date)) + 1) / total) * 100}%` }}><div className={cx('h-full rounded-full', BAR[p.status] ?? 'bg-outline')} style={{ width: `${p.progress}%` }} /></div>
             </div>
           </div>
         ))}
@@ -133,14 +133,14 @@ function MonthGrid({ rows }) {
   const days = eachDayOfInterval({ start: startOfWeek(month, { weekStartsOn: 1 }), end: endOfWeek(endOfMonth(month), { weekStartsOn: 1 }) })
   const on = (d) => rows.filter((r) => r.end_date === dayKey(d))
   return (
-    <div className="panel p-3">
-      <div className="mb-2 flex items-center gap-1"><IconButton icon={ChevronLeft} label="Bulan sebelumnya" onClick={() => setMonth(subMonths(month, 1))} /><h2 className="min-w-40 text-center font-bold">{format(month, 'MMMM yyyy', { locale })}</h2><IconButton icon={ChevronRight} label="Bulan berikutnya" onClick={() => setMonth(addMonths(month, 1))} /><span className="ml-2 text-muted">Tanggal deadline program</span></div>
-      <div className="grid grid-cols-7 gap-px bg-line">
-        {['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map((d) => <div key={d} className="bg-canvas py-1.5 text-center text-xs text-muted">{d}</div>)}
+    <div className="panel p-4">
+      <div className="mb-3 flex items-center gap-1"><IconButton icon={ChevronLeft} label="Bulan sebelumnya" onClick={() => setMonth(subMonths(month, 1))} /><h2 className="min-w-40 text-center font-semibold">{format(month, 'MMMM yyyy', { locale })}</h2><IconButton icon={ChevronRight} label="Bulan berikutnya" onClick={() => setMonth(addMonths(month, 1))} /><span className="ml-2 text-xs text-muted">Tanggal deadline program</span></div>
+      <div className="grid grid-cols-7 gap-px overflow-hidden rounded-[12px] bg-line ring-1 ring-line">
+        {['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map((d) => <div key={d} className="bg-surface-low py-2 text-center text-xs font-medium text-muted">{d}</div>)}
         {days.map((d) => { const list = on(d); return (
-          <div key={d.toISOString()} className={cx('min-h-20 min-w-0 bg-white p-1.5', !isSameMonth(d, month) && 'opacity-45')}>
-            <span className={cx('text-xs', dayKey(d) === dayKey(new Date()) && 'rounded bg-navy-800 px-1.5 py-0.5 font-bold text-white')}>{format(d, 'd')}</span>
-            {list.slice(0, 2).map((p) => <Link key={p.id} to={`/programs/${p.id}`} title={p.name} className="mt-1 block truncate rounded bg-navy-50 px-1.5 py-0.5 text-xs font-medium hover:bg-navy-100">{p.name}</Link>)}
+          <div key={d.toISOString()} className={cx('min-h-20 min-w-0 bg-white p-1.5', !isSameMonth(d, month) && 'bg-surface-low text-outline')}>
+            <span className={cx('inline-block text-xs font-medium', dayKey(d) === dayKey(new Date()) && 'rounded-full bg-primary px-1.5 py-0.5 font-semibold text-white')}>{format(d, 'd')}</span>
+            {list.slice(0, 2).map((p) => <Link key={p.id} to={`/programs/${p.id}`} title={p.name} className="mt-1 block truncate rounded-[6px] bg-primary-tint px-1.5 py-0.5 text-xs font-medium text-primary-text hover:bg-primary hover:text-white">{p.name}</Link>)}
             {list.length > 2 && <button type="button" className="link mt-1 text-xs" onClick={() => setDay(d)}>+{list.length - 2} lagi</button>}
           </div>) })}
       </div>

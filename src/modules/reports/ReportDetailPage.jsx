@@ -29,7 +29,7 @@ function Detail({ report: r, abilities, approvals }) {
   const decide = async (action) => { const ok = await confirmAction({ title: { approved: 'Setujui laporan?', revision: 'Kembalikan untuk revisi?' }[action], action: { approved: 'Setujui', revision: 'Kembalikan' }[action], note: action === 'approved' ? 'optional' : 'required' }); if (ok) act('post', `${url}/approve`, { action, note: ok.note }, { success: 'Keputusan tersimpan.' }) }
   const remove = async () => { if (await confirmAction({ title: 'Arsipkan laporan ini?', action: 'Arsipkan', danger: true }) && await act('delete', url)) navigate('/reports') }
   const s = r.snapshot
-  const part = (key) => { const x = r.sections.find((i) => i.key === key); return text[key]?.trim() && <section key={key}><h3 className="mt-6 mb-1.5 text-base font-bold text-navy-800">{x.title}</h3><p className="whitespace-pre-wrap">{text[key]}</p></section> }
+  const part = (key) => { const x = r.sections.find((i) => i.key === key); return text[key]?.trim() && <section key={key}><h3 className="mt-6 mb-1.5 text-base font-semibold text-primary-text">{x.title}</h3><p className="whitespace-pre-wrap">{text[key]}</p></section> }
   return (
     <>
       <PageHeader back={{ to: '/reports', label: 'Laporan' }} title={r.title} description={<span className="flex flex-wrap items-center gap-2"><StatusBadge value={r.status} />{r.number} · {semesterName(r.semester)} {r.year}</span>}
@@ -46,11 +46,11 @@ function Detail({ report: r, abilities, approvals }) {
         {dirty && <div className="mb-4"><Notice>Narasi belum disimpan.</Notice></div>}
         <h2 className="text-xl font-bold">{title}</h2><p className="text-muted">{s.unit} · {semesterName(r.semester)} {r.year} · disusun {r.creator?.name}, data per {dateTime(r.generated_at)}</p>
         {['introduction', 'executive_summary'].map(part)}
-        <h3 className="mt-6 mb-1.5 text-base font-bold text-navy-800">Ringkasan data</h3>
+        <h3 className="mt-6 mb-1.5 text-base font-semibold text-primary-text">Ringkasan data</h3>
         <dl className="grid gap-x-10 sm:grid-cols-2">{Object.entries(s.summary).map(([k, v]) => <div key={k} className="flex justify-between border-b border-line py-1.5"><dt>{k}</dt><dd className="font-semibold tabular-nums">{v === null ? 'Belum ada data' : number(v)}</dd></div>)}</dl>
-        {Object.entries(s.tables).map(([key, t]) => <section key={key}><h3 className="mt-6 mb-1.5 text-base font-bold text-navy-800">{t.title}</h3>{t.rows.length ? <div className="overflow-x-auto"><table className="w-full"><thead className="border-b-2 border-navy-800 text-left text-xs"><tr>{t.columns.map((c) => <th key={c} className="px-2 py-1.5 first:pl-0">{c}</th>)}</tr></thead><tbody className="divide-y divide-line">{t.rows.map((row, i) => <tr key={i}>{row.map((c, j) => <td key={j} className={cx('px-2 py-1.5 align-top first:pl-0', typeof c === 'number' && 'tabular-nums')}>{typeof c === 'number' ? number(c) : c}</td>)}</tr>)}</tbody></table></div> : <p className="text-muted">Tidak ada data pada periode ini.</p>}</section>)}
+        {Object.entries(s.tables).map(([key, t]) => <section key={key}><h3 className="mt-6 mb-1.5 text-base font-semibold text-primary-text">{t.title}</h3>{t.rows.length ? <div className="overflow-x-auto"><table className="w-full"><thead className="border-b-2 border-primary text-left text-xs"><tr>{t.columns.map((c) => <th key={c} className="px-2 py-1.5 first:pl-0">{c}</th>)}</tr></thead><tbody className="divide-y divide-line">{t.rows.map((row, i) => <tr key={i}>{row.map((c, j) => <td key={j} className={cx('px-2 py-1.5 align-top first:pl-0', typeof c === 'number' && 'tabular-nums')}>{typeof c === 'number' ? number(c) : c}</td>)}</tr>)}</tbody></table></div> : <p className="text-muted">Tidak ada data pada periode ini.</p>}</section>)}
         {['evaluation', 'obstacles', 'solutions', 'follow_up_plan', 'closing'].map(part)}
-        <h3 className="mt-6 mb-1.5 text-base font-bold text-navy-800">Pengesahan</h3><p>{r.approver ? `Disahkan oleh ${r.approver.name}, ${dateTime(r.approved_at)}.` : 'Belum disahkan.'}</p>
+        <h3 className="mt-6 mb-1.5 text-base font-semibold text-primary-text">Pengesahan</h3><p>{r.approver ? `Disahkan oleh ${r.approver.name}, ${dateTime(r.approved_at)}.` : 'Belum disahkan.'}</p>
       </article>}
     </>
   )

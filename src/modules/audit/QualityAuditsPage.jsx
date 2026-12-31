@@ -58,7 +58,7 @@ function AuditDrawer({ id, onClose }) {
         return (
           <div className="space-y-6">
             <div><p className="text-base font-bold">{a.title}</p><p className="text-muted">{a.plan?.name} · {unitName(a)}</p></div>
-            <ol className="flex flex-wrap gap-x-2 gap-y-1 text-xs">{STAGES.map((s, i) => <li key={s} aria-current={i === at ? 'step' : undefined} className={cx('rounded px-2 py-1 font-semibold', i === at ? 'bg-navy-800 text-white' : i < at ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-100 text-muted')}>{STATUS[s][0]}</li>)}</ol>
+            <ol className="flex flex-wrap gap-x-2 gap-y-1.5 text-xs">{STAGES.map((s, i) => <li key={s} aria-current={i === at ? 'step' : undefined} className={cx('rounded-full px-2.5 py-1 font-medium', i === at ? 'bg-primary text-white' : i < at ? 'bg-emerald-50 text-[#198229]' : 'bg-surface-container text-muted')}>{STATUS[s][0]}</li>)}</ol>
             <Facts items={[['Ketua auditor', a.lead_auditor?.name], ['Anggota', a.auditors.map((x) => x.name).join(', ') || '–'], ['Jadwal', date(a.scheduled_at)]]} />
             {a.instruments?.length > 0 && <section><h3 className="font-bold">Instrumen</h3><ol className="list-decimal pl-5">{a.instruments.map((i) => <li key={i}>{i}</li>)}</ol></section>}{a.summary && <section><h3 className="font-bold">Ringkasan</h3><p className="whitespace-pre-wrap">{a.summary}</p></section>}
             {abilities.audit && <div className="flex gap-2"><Button onClick={() => setDialog({ title: 'Catat temuan', fields: finding, url: `/quality-audits/${id}/findings` })}>Catat temuan</Button><Button variant="primary" onClick={advance}>Tahap berikutnya</Button></div>}

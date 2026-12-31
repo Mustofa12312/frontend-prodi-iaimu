@@ -18,7 +18,7 @@ export default function RolesPage() {
       <PageHeader title="Hak akses" description="Perubahan berlaku langsung pada permintaan berikutnya dan tercatat di riwayat aktivitas." actions={<Button onClick={() => setOpen(true)}>Tambah role</Button>} />
       <Async query={query}>{({ data, permissions }) => { const role = data.find((r) => r.name === chosen) ?? data[0]; return (
         <div className="grid items-start gap-5 lg:grid-cols-[15rem_minmax(0,1fr)]">
-          <ul className="panel p-1.5">{data.map((r) => <li key={r.id}><button type="button" aria-pressed={r.id === role.id} onClick={() => setChosen(r.name)} className={cx('flex w-full justify-between rounded px-3 py-2 text-left font-medium capitalize', r.id === role.id ? 'bg-navy-800 text-white' : 'hover:bg-navy-50')}>{roleName(r.name)}<span className="tabular-nums opacity-70">{r.users_count}</span></button></li>)}</ul>
+          <ul className="panel space-y-0.5 p-2">{data.map((r) => <li key={r.id}><button type="button" aria-pressed={r.id === role.id} onClick={() => setChosen(r.name)} className={cx('flex w-full justify-between rounded-[10px] px-3 py-2 text-left text-[13px] font-medium capitalize transition-colors', r.id === role.id ? 'bg-primary-tint text-primary-text' : 'text-ink hover:bg-surface-container')}>{roleName(r.name)}<span className="tabular-nums opacity-70">{r.users_count}</span></button></li>)}</ul>
           <Editor key={`${role.id}-${role.permissions.length}`} role={role} permissions={permissions} />
         </div>) }}</Async>
       {open && <FormDialog title="Tambah role" fields={NEW} url="/roles" onSaved={(r) => setChosen(r.data.name)} onClose={() => setOpen(false)} />}
@@ -36,7 +36,7 @@ function Editor({ role, permissions }) {
   return (
     <Panel title={`Izin ${roleName(role.name)}`} actions={!locked && <Button small variant="primary" disabled={!dirty} onClick={() => act('put', `/roles/${role.id}`, { permissions: [...selected] }, { success: 'Hak akses diperbarui.' })}>Simpan</Button>}>
       {locked && <div className="mb-4"><Notice>Hak akses Super Admin dikunci agar sistem selalu memiliki pengelola.</Notice></div>}
-      <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2 xl:grid-cols-3">{Object.entries(groups).sort(([a], [b]) => (a === 'scope' ? -1 : b === 'scope' ? 1 : 0)).map(([g, list]) => <fieldset key={g}><legend className="mb-1.5 font-bold">{MODULE[g] ?? g}</legend>{list.map((p) => <label key={p} className="flex items-center gap-2.5 py-1"><input type="checkbox" className="size-4 accent-navy-800" disabled={locked} checked={selected.has(p)} onChange={() => toggle(p)} />{ACTION[p.split('.')[1]] ?? p}</label>)}</fieldset>)}</div>
+      <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2 xl:grid-cols-3">{Object.entries(groups).sort(([a], [b]) => (a === 'scope' ? -1 : b === 'scope' ? 1 : 0)).map(([g, list]) => <fieldset key={g}><legend className="mb-1.5 font-semibold text-ink">{MODULE[g] ?? g}</legend>{list.map((p) => <label key={p} className="flex items-center gap-2.5 py-1 text-[13px]"><input type="checkbox" className="size-4 accent-apple-blue" disabled={locked} checked={selected.has(p)} onChange={() => toggle(p)} />{ACTION[p.split('.')[1]] ?? p}</label>)}</fieldset>)}</div>
     </Panel>
   )
 }

@@ -51,11 +51,11 @@ function Plan({ plan, manage, setDialog }) {
       </Panel>
       {plan.goals.map((g) => (
         <section key={g.id} className="panel">
-          <div className="flex items-start gap-3 border-b border-line px-4 py-3"><strong className="text-navy-700">{g.code}</strong><h2 className="flex-1 font-bold">{g.description}</h2>{tools(g)}</div>
+          <div className="flex items-start gap-3 border-b border-line px-6 py-4"><strong className="text-primary-text">{g.code}</strong><h2 className="flex-1 font-semibold text-ink">{g.description}</h2>{tools(g)}</div>
           <ul className="divide-y divide-line">
             {g.objectives.map((o) => (
               <li key={o.id} className="px-4 py-4">
-                <div className="flex items-start gap-3"><strong className="text-navy-700">{o.code}</strong><p className="flex-1 font-semibold">{o.description}</p>{o.achievement !== null && <Progress value={o.achievement} className="w-36" label="Capaian sasaran" />}{tools(o)}</div>
+                <div className="flex items-start gap-3"><strong className="text-primary-text">{o.code}</strong><p className="flex-1 font-semibold text-ink">{o.description}</p>{o.achievement !== null && <Progress value={o.achievement} className="w-36" label="Capaian sasaran" />}{tools(o)}</div>
                 <div className="mt-3 grid gap-4 md:grid-cols-2">
                   <div><h3 className="mb-1 text-xs text-muted">Indikator</h3><ul className="space-y-1">{o.indicators.map((i) => <li key={i.id} className="flex justify-between gap-3"><span>{i.code} {i.name}</span><span className="font-semibold tabular-nums">{percent(i.achievement)}</span></li>)}{!o.indicators.length && <li className="text-muted">Belum ada indikator.</li>}</ul></div>
                   <div><h3 className="mb-1 text-xs text-muted">Program pendukung ({o.programs.length})</h3><ul className="space-y-1">{o.programs.slice(0, 5).map((p) => <li key={p.id} className="flex justify-between gap-3"><Link className="link min-w-0 truncate" to={`/programs/${p.id}`}>{p.name}</Link><StatusBadge value={p.status} /></li>)}{o.programs.length > 5 && <li className="text-muted">dan {o.programs.length - 5} program lain</li>}{!o.programs.length && <li className="text-muted">Belum ada program terkait.</li>}</ul></div>
