@@ -26,7 +26,7 @@ export default function StrategicPage() {
       <PageHeader title="Rencana strategis" description="Visi → misi → tujuan → sasaran → indikator → program kerja."
         actions={<>{plans.length > 1 && <select aria-label="Pilih rencana" className="input w-auto" value={id} onChange={(e) => setChosen(Number(e.target.value))}>{plans.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>}{manage && <Button variant="primary" icon={Plus} onClick={() => setDialog({ plan: {} })}>Tambah rencana</Button>}</>} />
       {list.isSuccess && !plans.length ? <div className="panel"><Empty title="Belum ada rencana strategis">Tambahkan visi, misi, tujuan, dan sasaran agar program kerja dapat dikaitkan.</Empty></div>
-        : <Async query={query}>{({ data }) => <Plan plan={data} manage={manage} setDialog={setDialog} />}</Async>}
+        : <Async query={query}>{({ data }) => <Plan plan={data} manage={manage} setDialog={setDialog} onDeleted={() => setChosen(null)} />}</Async>}
       {dialog?.plan && <FormDialog title={dialog.plan.id ? 'Ubah rencana' : 'Tambah rencana'} fields={PLAN} values={dialog.plan} method={dialog.plan.id ? 'put' : 'post'} url={`/strategic-plans${dialog.plan.id ? `/${dialog.plan.id}` : ''}`} onClose={() => setDialog(null)} />}
       {dialog?.goal && <GoalDialog planId={id} goal={dialog.goal} onClose={() => setDialog(null)} />}
     </>
@@ -39,13 +39,14 @@ function GoalDialog({ planId, goal, onClose }) {
   return <FormDialog title={`${goal.id ? 'Ubah' : 'Tambah'} ${objective ? 'sasaran' : 'tujuan'}`} fields={fields} values={goal} method={goal.id ? 'put' : 'post'} url={`/strategic-plans/${planId}/goals${goal.id ? `/${goal.id}` : ''}`} transform={(v) => ({ ...v, type: goal.type, ...(objective && { parent_id: goal.parent_id }) })} onClose={onClose} />
 }
 
-function Plan({ plan, manage, setDialog }) {
+function Plan({ plan, manage, setDialog, onDeleted }) {
   const act = useAction()
+  const removePlan = async () => { if (await confirmAction({ title: 'Arsipkan rencana strategis?', body: plan.name, action: 'Arsipkan', danger: true }) && await act('delete', `/strategic-plans/${plan.id}`, null, { success: 'Rencana diarsipkan.' })) onDeleted() }
   const remove = async (g) => { if (await confirmAction({ title: 'Arsipkan bagian ini?', body: `${g.code} — ${g.description}`, action: 'Arsipkan', danger: true })) act('delete', `/strategic-plans/${plan.id}/goals/${g.id}`) }
   const tools = (g) => manage && <span className="flex shrink-0"><IconButton icon={Pencil} label={`Ubah ${g.code}`} onClick={() => setDialog({ goal: g })} /><IconButton icon={Trash2} label={`Arsipkan ${g.code}`} onClick={() => remove(g)} /></span>
   return (
     <div className="space-y-5">
-      <Panel title={`${plan.name}`} actions={manage && <Button small icon={Pencil} onClick={() => setDialog({ plan })}>Ubah</Button>}>
+      <Panel title={`${plan.name}`} actions={manage && <span className="flex gap-2"><Button small icon={Pencil} onClick={() => setDialog({ plan })}>Ubah</Button><Button small icon={Trash2} onClick={removePlan}>Arsipkan</Button></span>}>
         <p className="max-w-4xl text-lg leading-snug font-semibold">{plan.vision}</p>
         <ol className="mt-3 max-w-4xl list-decimal space-y-1 pl-5 text-muted">{plan.missions.map((m) => <li key={m}>{m}</li>)}</ol>
       </Panel>
