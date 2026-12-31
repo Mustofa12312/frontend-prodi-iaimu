@@ -1,13 +1,15 @@
 import axios from 'axios'
 
+export const API_ORIGIN = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+
 export const api = axios.create({
-  baseURL: '/api/v1',
+  baseURL: `${API_ORIGIN}/api/v1`,
   withCredentials: true,
   withXSRFToken: true,
   headers: { Accept: 'application/json' },
 })
 
-export const refreshCsrf = () => axios.get('/sanctum/csrf-cookie', { withCredentials: true })
+export const refreshCsrf = () => axios.get(`${API_ORIGIN}/sanctum/csrf-cookie`, { withCredentials: true })
 
 let onUnauthorized = () => {}
 export const setUnauthorizedHandler = (handler) => { onUnauthorized = handler }
